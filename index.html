@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="N-400 Study" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="manifest" href="manifest.json" />
+  <title>N-400 Study Companion — U.S. Naturalization Prep</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122644;
+      --crimson: #B22234;
+      --surface: #F4F6FA;
+    }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--surface);
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    body.large-text {
+      font-size: 18px;
+    }
+    body.large-text .text-sm { font-size: 1rem; line-height: 1.5; }
+    body.large-text .text-xs { font-size: 0.875rem; line-height: 1.35; }
+    body.large-text .text-base { font-size: 1.125rem; line-height: 1.6; }
+    body.large-text .text-lg { font-size: 1.3rem; line-height: 1.5; }
+    body.large-text .text-xl { font-size: 1.5rem; line-height: 1.35; }
+    body.large-text .text-2xl { font-size: 1.75rem; line-height: 1.3; }
+
+    .app-shell {
+      min-height: 100dvh;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .card-flip-wrap {
+      perspective: 1200px;
+    }
+    .card-flip-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .card-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100">
+  <div id="app" class="app-shell mx-auto w-full max-w-lg bg-[#F4F6FA] sm:shadow-xl sm:border-x sm:border-slate-200/80 flex flex-col">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#1B365D] text-white px-4 pt-3.5 pb-3 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-bold leading-tight truncate">N-400 Study Companion</h1>
+            <p id="header-subtitle" class="text-xs text-blue-200 truncate">U.S. Naturalization Prep • Preparación N-400</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-spanish" type="button" title="Toggle Spanish translations"
+            class="h-9 px-2.5 rounded-lg bg-emerald-500/90 hover:bg-emerald-500 text-white active:scale-95 transition text-xs font-bold flex items-center gap-1 border border-white/20">
+            <span id="spanish-label">ES: ON</span>
+          </button>
+          <button id="btn-speech-speed" type="button" title="Toggle voice speed"
+            class="h-9 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-semibold flex items-center gap-1 border border-white/15">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span id="speech-speed-label">1.0x</span>
+          </button>
+          <button id="btn-text-size" type="button" title="Toggle larger text"
+            class="h-9 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-bold border border-white/15">
+            <span id="text-size-label">A+</span>
+          </button>
+          <button id="btn-iphone-guide" type="button" title="Add to iPhone Home Screen"
+            class="h-9 w-9 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center border border-white/15"
+            aria-label="How to add to iPhone">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="main-content" class="flex-1 px-4 py-4 space-y-4"></main>
+
+    <!-- Fixed Bottom Tab Navigation -->
+    <nav aria-label="Primary navigation"
+      class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-2">
+      <div class="grid grid-cols-5 gap-0.5" id="nav-tabs">
+        <button type="button" data-tab="guide"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[52px]">
+          <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">Guide</span>
+        </button>
+        <button type="button" data-tab="vocab"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[52px]">
+          <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">Vocab</span>
+        </button>
+        <button type="button" data-tab="civics"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[52px]">
+          <i data-lucide="flag" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">100 Civics</span>
+        </button>
+        <button type="button" data-tab="practice"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[52px]">
+          <i data-lucide="message-circle-question" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">Practice</span>
+        </button>
+        <button type="button" data-tab="ready"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[52px]">
+          <i data-lucide="check-circle-2" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">Ready</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- In-Page Modal Container -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
+    <div id="toast-msg" class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED USCIS FORM N-400 STUDY DATA
+    // =========================================================================
+    const FORM_SECTIONS = [
+      {
+        id: 'sec-eligibility',
+        step: '1',
+        title: 'Eligibility Basis',
+        subtitle: 'Why you qualify to apply for citizenship',
+        icon: 'award',
+        summary: 'You select the legal reason you are applying—most commonly the 5-year General Provision as a Lawful Permanent Resident, or the 3-year provision as the spouse of a U.S. citizen.',
+        asks: [
+          'General Provision (at least 5 years as a Lawful Permanent Resident)',
+          'Spouse of a U.S. Citizen (married and living in marital union for at least 3 years)',
+          'Military service provisions or other qualifying categories'
+        ],
+        tip: 'Know the exact date you became a Lawful Permanent Resident (printed on your Green Card). You can file up to 90 days before your 5-year or 3-year anniversary.'
+      },
+      {
+        id: 'sec-about',
+        step: '2',
+        title: 'About You & Biographic Info',
+        subtitle: 'Legal name, IDs, birth info, and physical description',
+        icon: 'user',
+        summary: 'Covers your full legal name, any other names used since birth, date and place of birth, citizenship/nationality, passports or national IDs, and basic biographic details.',
+        asks: [
+          'Current legal name, other names used (maiden names, nicknames), and optional legal name change',
+          'A-Number (USCIS Number), Date of Birth, Country of Birth, and all countries of citizenship',
+          'Ethnicity, race, height (feet/inches), weight, eye color, and hair color',
+          'Whether you qualify for an English/civics testing exception or disability accommodation'
+        ],
+        tip: 'Practice spelling your full legal name aloud and saying your date of birth, place of birth, and A-Number clearly.'
+      },
+      {
+        id: 'sec-residence',
+        step: '3',
+        title: 'Residence & Travel History',
+        subtitle: 'Where you lived and trips outside the United States',
+        icon: 'map-pin',
+        summary: 'Verifies that you meet the continuous residence and physical presence rules, including living in your state or USCIS district for at least 3 months before filing.',
+        asks: [
+          'Current physical address and mailing address (if different)',
+          'Every place you have lived during the past 5 years (or 3 years under marriage provision)',
+          'All trips of 24 hours or more taken outside the United States, with departure and return dates'
+        ],
+        tip: 'Review your most recent trip outside the U.S.: where you went, when you left, when you returned, and how many total days you were away.'
+      },
+      {
+        id: 'sec-family',
+        step: '4',
+        title: 'Marital History & Children',
+        subtitle: 'Current marital status, spouse details, and children',
+        icon: 'users',
+        summary: 'Asks about your current marital status, prior marriages (if applicable), and information about your children.',
+        asks: [
+          'Current marital status: Single (Never Married), Married, Divorced, Widowed, Separated, or Annulled',
+          'Current spouse’s legal name, date/place of birth, and U.S. citizenship status (if married)',
+          'Children’s names, dates of birth, relationship to you, whether they live with you, and support'
+        ],
+        tip: 'In the interview, "spouse" means husband or wife, and "marital status" asks whether you are married, single, divorced, or widowed.'
+      },
+      {
+        id: 'sec-work',
+        step: '5',
+        title: 'Employment & Schools',
+        subtitle: 'Work, self-employment, or schools attended',
+        icon: 'briefcase',
+        summary: 'Lists where you have worked, been self-employed, been unemployed/retired, or attended school during the required period.',
+        asks: [
+          'Current employer or school name, address, job title, and dates',
+          'Previous employers or schools over the last 5 years (or 3 years under marriage provision)',
+          'Clear timeline with no unexplained gaps (homemaker, retired, or unemployed are valid entries)'
+        ],
+        tip: 'Be ready to answer in one or two simple sentences: "Where do you work now?" and "What do you do there?"'
+      },
+      {
+        id: 'sec-moral',
+        step: '6',
+        title: 'Good Moral Character ("Have You Ever...")',
+        subtitle: 'Yes/No background, law, and security questions',
+        icon: 'shield-check',
+        summary: 'The longest section of the interview. The officer asks a series of "Have you EVER..." questions to verify honesty, law-abiding conduct, and good moral character.',
+        asks: [
+          'Whether you ever claimed to be a U.S. citizen or registered/voted unlawfully',
+          'Taxes, group/organization memberships, and whether you ever gave false information to a U.S. official',
+          'Questions on violence, persecution, torture, genocide, weapons/military training, or arrests/citations'
+        ],
+        tip: 'Officers often ask "What does that word mean?" to check your English understanding—use the Vocab tab to practice explaining terms like "habitually," "advocated," or "sabotage" in simple words.'
+      },
+      {
+        id: 'sec-oath',
+        step: '7',
+        title: 'Oath of Allegiance',
+        subtitle: 'Your commitment to the U.S. Constitution and laws',
+        icon: 'flag',
+        summary: 'Confirms you understand and are willing to take the full Oath of Allegiance to the United States when you become a citizen.',
+        asks: [
+          'Do you support the Constitution and form of government of the United States?',
+          'Do you understand the full Oath of Allegiance and are you willing to take it?',
+          'If the law requires it, are you willing to bear arms, perform noncombatant service, or do work of national importance under civilian direction?'
+        ],
+        tip: 'Remember the 3 core promises of the Oath: (1) Renounce foreign allegiances, (2) Support the Constitution and laws, and (3) Serve the United States when required by law.'
+      },
+      {
+        id: 'sec-signatures',
+        step: '8',
+        title: 'Filing & Interview Signatures',
+        subtitle: 'What to sign now vs. wait to sign at your interview',
+        icon: 'pen-tool',
+        summary: 'Explains how to sign your application properly and which final sections stay blank until the USCIS officer guides you at the interview.',
+        asks: [
+          'Paper filings must include all pages (even blank ones) and handwritten signatures—no stamps or typed names',
+          'Interpreter and Preparer sections (only if someone translated or helped fill out the form)',
+          'Signature at Interview and Oath of Allegiance sections: leave blank until instructed by the officer'
+        ],
+        tip: 'At the start of the interview, the officer will ask you to raise your right hand and swear to tell the truth, the whole truth, and nothing but the truth.'
+      }
+    ];
+
+    const VOCAB_CARDS = [
+      {
+        id: 'v1', category: 'general',
+        term: 'Lawful Permanent Resident',
+        meaning: 'A person legally allowed to live permanently in the United States (a Green Card holder).',
+        example: '"How long have you been a Lawful Permanent Resident?"'
+      },
+      {
+        id: 'v2', category: 'general',
+        term: 'Continuous Residence',
+        meaning: 'Living in the United States without long breaks or interruptions during the required years before applying.',
+        example: '"You must show 5 years of continuous residence in the United States."'
+      },
+      {
+        id: 'v3', category: 'general',
+        term: 'Marital Status',
+        meaning: 'Whether you are currently married, single, divorced, widowed, legally separated, or had a marriage annulled.',
+        example: '"What is your current marital status?"'
+      },
+      {
+        id: 'v4', category: 'general',
+        term: 'Spouse',
+        meaning: 'Your husband or wife.',
+        example: '"Did your spouse travel outside the United States with you?"'
+      },
+      {
+        id: 'v5', category: 'general',
+        term: 'Dependents',
+        meaning: 'People you support financially, such as your children.',
+        example: '"Do you have any dependents who live with you?"'
+      },
+      {
+        id: 'v6', category: 'general',
+        term: 'Current Home Address',
+        meaning: 'The physical place where you live right now.',
+        example: '"What is your current home address?"'
+      },
+      {
+        id: 'v7', category: 'general',
+        term: 'Verify',
+        meaning: 'To prove or confirm that something is true.',
+        example: '"Let us verify the information on your Form N-400."'
+      },
+      {
+        id: 'v8', category: 'general',
+        term: 'Swear',
+        meaning: 'To solemnly promise to tell the truth.',
+        example: '"Do you swear to tell the truth, the whole truth, and nothing but the truth?"'
+      },
+      {
+        id: 'v9', category: 'moral',
+        term: 'Have you ever...',
+        meaning: 'At any time in your entire lifetime—from birth until today.',
+        example: '"Have you ever been a member of any organization or club?"'
+      },
+      {
+        id: 'v10', category: 'moral',
+        term: 'Habitually',
+        meaning: 'Often, frequently, or doing something regularly out of habit.',
+        example: '"Have you ever been a habitual drunkard?" (meaning drinking too much alcohol often)'
+      },
+      {
+        id: 'v11', category: 'moral',
+        term: 'Advocated',
+        meaning: 'Supported and promoted an idea, group, or cause.',
+        example: '"Have you ever advocated the overthrow of any government by force or violence?"'
+      },
+      {
+        id: 'v12', category: 'moral',
+        term: 'Claimed to be a U.S. citizen',
+        meaning: 'Said or wrote that you were a U.S. citizen when you were not.',
+        example: '"Have you EVER claimed to be a U.S. citizen in writing or any other way?"'
+      },
+      {
+        id: 'v13', category: 'moral',
+        term: 'Overthrow',
+        meaning: 'To remove a government using force, violence, or unconstitutional means.',
+        example: '"Advocating the overthrow of the U.S. government by force."'
+      },
+      {
+        id: 'v14', category: 'moral',
+        term: 'Sabotage',
+        meaning: 'Deliberately damaging, injuring, or destroying property or operations.',
+        example: '"Have you ever participated in unlawful damage to property or sabotage?"'
+      },
+      {
+        id: 'v15', category: 'moral',
+        term: 'Torture',
+        meaning: 'Intentionally causing severe physical or mental pain or suffering to someone.',
+        example: '"Have you ever ordered, incited, or participated in torture?"'
+      },
+      {
+        id: 'v16', category: 'moral',
+        term: 'Genocide',
+        meaning: 'Intentionally trying to destroy a national, ethnic, racial, or religious group.',
+        example: '"Have you ever participated in genocide or killing any person?"'
+      },
+      {
+        id: 'v17', category: 'moral',
+        term: 'Good Moral Character',
+        meaning: 'Following the law, telling the truth, and meeting civic duties like paying taxes.',
+        example: '"Applicants must demonstrate good moral character."'
+      },
+      {
+        id: 'v18', category: 'oath',
+        term: 'Oath of Allegiance',
+        meaning: 'The solemn promise of loyalty to the United States and its Constitution taken to become a citizen.',
+        example: '"Are you willing to take the full Oath of Allegiance to the United States?"'
+      },
+      {
+        id: 'v19', category: 'oath',
+        term: 'Bear Arms',
+        meaning: 'To carry weapons and fight in the U.S. military if required by law.',
+        example: '"If the law requires it, are you willing to bear arms on behalf of the United States?"'
+      },
+      {
+        id: 'v20', category: 'oath',
+        term: 'Noncombatant Service',
+        meaning: 'Serving in the U.S. Armed Forces without fighting or carrying weapons (such as medical or support work) if required by law.',
+        example: '"Are you willing to perform noncombatant service in the U.S. Armed Forces when required by law?"'
+      }
+    ];
+
+    const INTERVIEW_QA = [
+      {
+        id: 'qa1',
+        topic: 'Opening Oath',
+        question: 'Please raise your right hand. Do you swear to tell the truth, the whole truth, and nothing but the truth?',
+        sample: '"Yes, I do."',
+        tip: 'Stand calmly, raise your right hand, and answer clearly. "Swear" means to promise.'
+      },
+      {
+        id: 'qa2',
+        topic: 'Legal Name',
+        question: 'What is your current legal name, and have you used any other names since birth?',
+        sample: '"My current legal name is [First Middle Last]. Before I married, my maiden name was [Name]."',
+        tip: 'Use the exact name on your Green Card / birth certificate, and mention any maiden name or spelling variations listed on your N-400.'
+      },
+      {
+        id: 'qa3',
+        topic: 'Birth & Citizenship',
+        question: 'What is your date of birth, and where were you born?',
+        sample: '"I was born on [Month Day, Year] in [City, Country]."',
+        tip: 'Practice saying the month, day, and four-digit year clearly in English.'
+      },
+      {
+        id: 'qa4',
+        topic: 'Home Address',
+        question: 'What is your current home address, and how long have you lived there?',
+        sample: '"I live at [Street Address, City, State, ZIP]. I have lived there since [Month Year]."',
+        tip: 'If you moved in the last 5 years, also review your previous address and approximate move dates.'
+      },
+      {
+        id: 'qa5',
+        topic: 'Employment',
+        question: 'Where do you currently work, or what do you do during the day?',
+        sample: '"I currently work at [Company] as a [Role]." (or "I am retired / a homemaker.")',
+        tip: 'Keep it simple and match what you wrote in your Form N-400.'
+      },
+      {
+        id: 'qa6',
+        topic: 'Family',
+        question: 'What is your current marital status, and do you have any children?',
+        sample: '"I am [married/single/divorced/widowed]. I have [number] children."',
+        tip: 'Be ready to state your spouse’s name and your children’s names and birth dates if asked.'
+      },
+      {
+        id: 'qa7',
+        topic: 'Travel History',
+        question: 'Have you taken any trips outside the United States in the last 5 years?',
+        sample: '"Yes, I traveled to [Country] from [Date] to [Date] to visit family." (or "No, I have not left the U.S.")',
+        tip: 'Focus on trips of 24 hours or more, especially your most recent trip and any trip taken after you filed Form N-400.'
+      },
+      {
+        id: 'qa8',
+        topic: 'Oath Readiness',
+        question: 'Do you support the Constitution and form of government of the United States, and are you willing to take the full Oath of Allegiance?',
+        sample: '"Yes, I support the Constitution, and I am willing to take the full Oath of Allegiance."',
+        tip: 'Be ready to explain in one simple sentence what the Constitution is ("the supreme law of the land") or what the Oath means ("a promise of loyalty to the United States").'
+      }
+    ];
+
+    const DRILL_QUESTIONS = [
+      {
+        id: 'd1',
+        tag: 'Have You Ever...',
+        prompt: 'The officer asks: "Have you EVER claimed to be a U.S. citizen?" What does "claimed to be a U.S. citizen" mean?',
+        options: [
+          'Applied for a Green Card at a USCIS office',
+          'Said or wrote that you were a U.S. citizen when you were not',
+          'Visited the United States on a tourist visa'
+        ],
+        correct: 1,
+        explanation: 'It means saying or writing that you were a U.S. citizen when you were not. Always answer honestly based on your own history.'
+      },
+      {
+        id: 'd2',
+        tag: 'Vocabulary Check',
+        prompt: 'The officer asks: "Have you EVER advocated the overthrow of any government by force or violence?" What does "advocated" mean?',
+        options: [
+          'Supported and promoted an idea or cause',
+          'Voted in a local election',
+          'Worked as a lawyer or judge'
+        ],
+        correct: 0,
+        explanation: 'In Form N-400, "advocated" means supported and promoted.'
+      },
+      {
+        id: 'd3',
+        tag: 'Vocabulary Check',
+        prompt: 'What does "Have you EVER..." mean on Form N-400?',
+        options: [
+          'Only in the last 5 years',
+          'Only since you moved to the United States',
+          'At any time in your entire lifetime'
+        ],
+        correct: 2,
+        explanation: '"Have you EVER" always means at any time in your entire life, from birth until today.'
+      },
+      {
+        id: 'd4',
+        tag: 'Vocabulary Check',
+        prompt: 'If the officer asks what "habitually" means (as in "habitual drunkard"), which is the best simple meaning?',
+        options: [
+          'Once by accident',
+          'Often, frequently, or out of habit',
+          'At a formal ceremony'
+        ],
+        correct: 1,
+        explanation: 'USCIS Self-Test 2 defines "habitually" as often, frequent, or doing something from habit.'
+      },
+      {
+        id: 'd5',
+        tag: 'Have You Ever...',
+        prompt: 'Form N-400 asks about "sabotage." What does "sabotage" mean?',
+        options: [
+          'Deliberately damaging, injuring, or destroying property or operations',
+          'Forgetting to pay a parking ticket',
+          'Traveling without a passport'
+        ],
+        correct: 0,
+        explanation: 'Sabotage means intentionally damaging, injuring, or destroying property or operations.'
+      },
+      {
+        id: 'd6',
+        tag: 'Have You Ever...',
+        prompt: 'What does "genocide" mean on Form N-400?',
+        options: [
+          'Refusing to join a political party',
+          'Intentionally trying to destroy a national, ethnic, racial, or religious group',
+          'Moving to another country for work'
+        ],
+        correct: 1,
+        explanation: 'Genocide is intentionally trying to destroy a whole national, ethnic, racial, or religious group.'
+      },
+      {
+        id: 'd7',
+        tag: 'Oath of Allegiance',
+        prompt: 'What does it mean to "bear arms on behalf of the United States"?',
+        options: [
+          'To vote in federal elections',
+          'To carry weapons and fight in the U.S. military if required by law',
+          'To pay state and federal income taxes'
+        ],
+        correct: 1,
+        explanation: 'Bearing arms means carrying weapons to defend the United States in the military if the law requires it.'
+      },
+      {
+        id: 'd8',
+        tag: 'Oath of Allegiance',
+        prompt: 'What is "noncombatant service" in the U.S. Armed Forces?',
+        options: [
+          'Serving in the military without fighting or carrying weapons (like medical or support roles)',
+          'Working at a private business',
+          'Serving on a jury in court'
+        ],
+        correct: 0,
+        explanation: 'Noncombatant service means helping the U.S. Armed Forces in non-fighting roles—such as medical care, food, or logistics—when required by law.'
+      },
+      {
+        id: 'd9',
+        tag: 'Oath of Allegiance',
+        prompt: 'When does a naturalization applicant officially become a U.S. citizen?',
+        options: [
+          'The day they mail Form N-400',
+          'Right after finishing the biometrics appointment',
+          'When they take the Oath of Allegiance'
+        ],
+        correct: 2,
+        explanation: 'Per USCIS "A Guide to Naturalization," you officially become a U.S. citizen when you take the Oath of Allegiance.'
+      },
+      {
+        id: 'd10',
+        tag: 'Form Rules',
+        prompt: 'Which parts of Form N-400 should you leave BLANK when filing and only complete at the interview?',
+        options: [
+          'Your name and address',
+          'The Signature at Interview and Oath of Allegiance sections',
+          'Your travel history outside the United States'
+        ],
+        correct: 1,
+        explanation: 'Leave the interview signature and Oath of Allegiance sections blank until the USCIS officer instructs you to sign them at your interview.'
+      }
+    ];
+
+    const ELIGIBILITY_ITEMS = [
+      'At least 18 years old when filing Form N-400',
+      'Lawful Permanent Resident (Green Card) for at least 5 years (or 3 years if married to & living with a U.S. citizen)',
+      'Continuous residence in the U.S. for the required 5-year (or 3-year) period',
+      'Lived in your U.S. state or USCIS district for at least 3 months before filing',
+      'Demonstrate good moral character',
+      'Demonstrate attachment to the principles of the U.S. Constitution',
+      'Basic knowledge of U.S. civics & English (unless qualifying for an age/residency or disability exception)',
+      'Willing to take the Oath of Allegiance to the United States'
+    ];
+
+    const PREP_CHECKLIST = [
+      { id: 'c1', text: 'Read through my own filed copy of Form N-400 from start to finish' },
+      { id: 'c2', text: 'Practice saying my full legal name, date of birth, and current address clearly' },
+      { id: 'c3', text: 'Double-check dates of any trips outside the U.S. (especially trips after filing)' },
+      { id: 'c4', text: 'Review my 5-year address, employment, and family details so answers match my form' },
+      { id: 'c5', text: 'Practice explaining tricky "Have you EVER..." vocabulary words in simple English' },
+      { id: 'c6', text: 'Read and listen to the Oath of Allegiance and understand its 3 main promises' },
+      { id: 'c7', text: 'Gather required original documents (Green Card, passports, IDs, marriage/divorce certificates if applicable)' }
+    ];
+
+    const OATH_TEXT = 'I hereby declare, on oath, that I absolutely and entirely renounce and abjure all allegiance and fidelity to any foreign prince, potentate, state, or sovereignty, of whom or which I have heretofore been a subject or citizen; that I will support and defend the Constitution and laws of the United States of America against all enemies, foreign and domestic; that I will bear true faith and allegiance to the same; that I will bear arms on behalf of the United States when required by the law; that I will perform noncombatant service in the Armed Forces of the United States when required by the law; that I will perform work of national importance under civilian direction when required by the law; and that I take this obligation freely without any mental reservation or purpose of evasion; so help me God.';
+
+    const ES_SECTIONS = {
+      'sec-eligibility': {
+        title: 'Base de Elegibilidad',
+        subtitle: 'Por qué calificas para solicitar la ciudadanía',
+        summary: 'Seleccionas la razón legal por la cual solicitas la ciudadanía: la más común es la regla general de 5 años como Residente Permanente Legal, o la de 3 años si estás casado(a) con un ciudadano estadounidense.',
+        asks: [
+          'Disposición general (al menos 5 años como Residente Permanente Legal)',
+          'Cónyuge de ciudadano estadounidense (casado y viviendo en unión matrimonial al menos 3 años)',
+          'Servicio militar u otras categorías elegibles'
+        ],
+        tip: 'Memoriza la fecha exacta en que te convertiste en Residente Permanente Legal (impresa en tu Green Card). Puedes presentar la solicitud hasta 90 días antes de cumplir 5 o 3 años.'
+      },
+      'sec-about': {
+        title: 'Sobre Ti e Información Biográfica',
+        subtitle: 'Nombre legal, identificaciones, nacimiento y descripción física',
+        summary: 'Incluye tu nombre legal completo, otros nombres usados desde el nacimiento, fecha y lugar de nacimiento, ciudadanía/nacionalidad, pasaportes o documentos nacionales y datos biográficos básicos.',
+        asks: [
+          'Nombre legal actual, otros nombres usados (apellido de soltera, apodos) y cambio de nombre opcional',
+          'Número A (USCIS), fecha de nacimiento, país de nacimiento y todos los países de ciudadanía',
+          'Origen étnico, raza, estatura (pies/pulgadas), peso, color de ojos y color de cabello',
+          'Si calificas para una excepción del examen de inglés/educación cívica o adaptación por discapacidad'
+        ],
+        tip: 'Practica deletrear tu nombre legal completo en voz alta y decir claramente en inglés tu fecha de nacimiento, lugar de nacimiento y Número A.'
+      },
+      'sec-residence': {
+        title: 'Historial de Residencia y Viajes',
+        subtitle: 'Dónde has vivido y viajes fuera de Estados Unidos',
+        summary: 'Verifica que cumples con las reglas de residencia continua y presencia física, incluyendo haber vivido en tu estado o distrito de USCIS al menos 3 meses antes de solicitar.',
+        asks: [
+          'Dirección física actual y dirección postal (si es diferente)',
+          'Cada lugar donde has vivido durante los últimos 5 años (o 3 años por matrimonio)',
+          'Todos los viajes de 24 horas o más fuera de Estados Unidos, con fechas de salida y regreso'
+        ],
+        tip: 'Repasa tu viaje más reciente fuera de EE. UU.: adónde fuiste, cuándo saliste, cuándo regresaste y cuántos días estuviste fuera.'
+      },
+      'sec-family': {
+        title: 'Historial Matrimonial e Hijos',
+        subtitle: 'Estado civil actual, datos del cónyuge e hijos',
+        summary: 'Pregunta sobre tu estado civil actual, matrimonios anteriores (si aplica) e información sobre tus hijos.',
+        asks: [
+          'Estado civil actual: Soltero(a), Casado(a), Divorciado(a), Viudo(a), Separado(a) o Anulado',
+          'Nombre legal de tu cónyuge actual, fecha/lugar de nacimiento y estatus de ciudadanía (si estás casado/a)',
+          'Nombres de tus hijos, fechas de nacimiento, relación contigo, si viven contigo y manutención'
+        ],
+        tip: 'En la entrevista, "spouse" significa esposo o esposa, y "marital status" pregunta si estás casado(a), soltero(a), divorciado(a) o viudo(a).'
+      },
+      'sec-work': {
+        title: 'Empleo y Escuelas',
+        subtitle: 'Trabajo, empleo por cuenta propia o estudios',
+        summary: 'Enumera dónde has trabajado, trabajado por cuenta propia, estado desempleado/jubilado o estudiado durante el período requerido.',
+        asks: [
+          'Nombre del empleador o escuela actual, dirección, puesto y fechas',
+          'Empleadores o escuelas anteriores de los últimos 5 años (o 3 años por matrimonio)',
+          'Cronología clara sin vacíos (ama de casa, jubilado o desempleado son respuestas válidas)'
+        ],
+        tip: 'Prepárate para responder en una o dos frases sencillas en inglés: "Where do you work now?" y "What do you do there?"'
+      },
+      'sec-moral': {
+        title: 'Buen Carácter Moral ("¿Alguna vez...?")',
+        subtitle: 'Preguntas de Sí/No sobre antecedentes, leyes y seguridad',
+        summary: 'Es la parte más larga de la entrevista. El oficial hace preguntas de "Have you EVER..." (¿Alguna vez...?) para verificar honestidad, cumplimiento de la ley y buen carácter moral.',
+        asks: [
+          'Si alguna vez afirmaste ser ciudadano estadounidense o te registraste/votaste ilegalmente',
+          'Impuestos, membresías en organizaciones/grupos y si alguna vez diste información falsa a un oficial',
+          'Preguntas sobre violencia, persecución, tortura, genocidio, entrenamiento con armas o arrestos/multas'
+        ],
+        tip: 'Los oficiales suelen preguntar "What does that word mean?" (¿Qué significa esa palabra?) para evaluar tu inglés. Usa la pestaña Vocab para practicar definiciones simples.'
+      },
+      'sec-oath': {
+        title: 'Juramento de Lealtad',
+        subtitle: 'Tu compromiso con la Constitución y las leyes de EE. UU.',
+        summary: 'Confirma que entiendes y estás dispuesto(a) a prestar el Juramento de Lealtad completo a los Estados Unidos al convertirte en ciudadano(a).',
+        asks: [
+          '¿Apoyas la Constitución y la forma de gobierno de los Estados Unidos?',
+          '¿Entiendes el Juramento de Lealtad completo y estás dispuesto(a) a prestarlo?',
+          'Si la ley lo exige, ¿estás dispuesto(a) a portar armas, prestar servicio no combatiente o realizar trabajo de importancia nacional bajo dirección civil?'
+        ],
+        tip: 'Recuerda las 3 promesas principales del Juramento: (1) Renunciar a lealtades extranjeras, (2) Apoyar la Constitución y las leyes, y (3) Servir a Estados Unidos cuando la ley lo requiera.'
+      },
+      'sec-signatures': {
+        title: 'Firmas de Solicitud y Entrevista',
+        subtitle: 'Qué firmar al enviar vs. qué esperar para firmar en la entrevista',
+        summary: 'Explica cómo firmar correctamente tu solicitud y qué secciones finales deben quedar en blanco hasta que el oficial de USCIS te lo indique en la entrevista.',
+        asks: [
+          'Las solicitudes en papel deben incluir todas las páginas (incluso las vacías) y firmas a mano',
+          'Secciones de Intérprete y Preparador (solo si alguien tradujo o ayudó a llenar el formulario)',
+          'Firma en la Entrevista y Juramento de Lealtad: déjalas en blanco hasta que el oficial te lo indique'
+        ],
+        tip: 'Al inicio de la entrevista, el oficial te pedirá levantar la mano derecha y jurar decir la verdad, toda la verdad y nada más que la verdad.'
+      }
+    };
+
+    const ES_VOCAB = {
+      v1: { term: 'Residente Permanente Legal', meaning: 'Persona legalmente autorizada a vivir de forma permanente en Estados Unidos (titular de Green Card).', example: '"¿Cuánto tiempo has sido Residente Permanente Legal?"' },
+      v2: { term: 'Residencia Continua', meaning: 'Vivir en Estados Unidos sin interrupciones largas durante los años requeridos antes de solicitar.', example: '"Debes demostrar 5 años de residencia continua en Estados Unidos."' },
+      v3: { term: 'Estado Civil', meaning: 'Si actualmente estás casado(a), soltero(a), divorciado(a), viudo(a), separado(a) legalmente o con matrimonio anulado.', example: '"¿Cuál es tu estado civil actual?"' },
+      v4: { term: 'Cónyuge (Esposo/a)', meaning: 'Tu esposo o esposa.', example: '"¿Viajó tu cónyuge contigo fuera de los Estados Unidos?"' },
+      v5: { term: 'Dependientes', meaning: 'Personas a quienes mantienes económicamente, como tus hijos.', example: '"¿Tienes dependientes que vivan contigo?"' },
+      v6: { term: 'Dirección de Domicilio Actual', meaning: 'El lugar físico donde vives en este momento.', example: '"¿Cuál es tu dirección actual?"' },
+      v7: { term: 'Verificar', meaning: 'Comprobar o confirmar que algo es verdadero.', example: '"Vamos a verificar la información de tu Formulario N-400."' },
+      v8: { term: 'Jurar', meaning: 'Prometer solemnemente decir la verdad.', example: '"¿Juras decir la verdad, toda la verdad y nada más que la verdad?"' },
+      v9: { term: '¿Alguna vez...?', meaning: 'En cualquier momento de toda tu vida, desde que naciste hasta hoy.', example: '"¿Alguna vez has sido miembro de alguna organización o club?"' },
+      v10: { term: 'Habitualmente', meaning: 'Con frecuencia, a menudo o hacer algo por costumbre.', example: '"¿Alguna vez has sido un ebrio habitual?" (beber demasiado alcohol con frecuencia)' },
+      v11: { term: 'Promovido / Defendido (Advocated)', meaning: 'Apoyar y promover una idea, grupo o causa.', example: '"¿Alguna vez has promovido el derrocamiento de algún gobierno por la fuerza?"' },
+      v12: { term: 'Afirmar ser ciudadano de EE. UU.', meaning: 'Decir o escribir que eras ciudadano estadounidense cuando no lo eras.', example: '"¿Alguna vez afirmaste ser ciudadano estadounidense por escrito o de otra manera?"' },
+      v13: { term: 'Derrocar', meaning: 'Quitar o tumbar a un gobierno usando fuerza, violencia o medios inconstitucionales.', example: '"Promover el derrocamiento del gobierno de EE. UU. por la fuerza."' },
+      v14: { term: 'Sabotaje', meaning: 'Dañar, perjudicar o destruir deliberadamente propiedades u operaciones.', example: '"¿Alguna vez participaste en daños ilegales a la propiedad o sabotaje?"' },
+      v15: { term: 'Tortura', meaning: 'Causar intencionalmente dolor o sufrimiento físico o mental grave a alguien.', example: '"¿Alguna vez ordenaste, incitaste o participaste en tortura?"' },
+      v16: { term: 'Genocidio', meaning: 'Intentar destruir intencionalmente a un grupo nacional, étnico, racial o religioso.', example: '"¿Alguna vez participaste en genocidio o en matar a alguna persona?"' },
+      v17: { term: 'Buen Carácter Moral', meaning: 'Cumplir la ley, ser honesto y cumplir deberes cívicos como pagar impuestos.', example: '"Los solicitantes deben demostrar buen carácter moral."' },
+      v18: { term: 'Juramento de Lealtad', meaning: 'La promesa solemne de fidelidad a Estados Unidos y su Constitución que se hace para ser ciudadano.', example: '"¿Estás dispuesto(a) a prestar el Juramento de Lealtad completo?"' },
+      v19: { term: 'Portar Armas', meaning: 'Llevar armas y luchar en las fuerzas armadas de EE. UU. si la ley lo requiere.', example: '"Si la ley lo exige, ¿estás dispuesto(a) a portar armas en defensa de Estados Unidos?"' },
+      v20: { term: 'Servicio No Combatiente', meaning: 'Servir en las Fuerzas Armadas de EE. UU. sin combatir ni portar armas (por ejemplo, apoyo médico o logístico) si la ley lo exige.', example: '"¿Estás dispuesto(a) a prestar servicio no combatiente en las Fuerzas Armadas cuando la ley lo requiera?"' }
+    };
+
+    const ES_QA = {
+      qa1: {
+        topic: 'Juramento Inicial',
+        question: 'Por favor levanta tu mano derecha. ¿Juras decir la verdad, toda la verdad y nada más que la verdad?',
+        sample: '"Sí, lo juro." (En inglés: "Yes, I do.")',
+        tip: 'Ponte de pie con calma, levanta la mano derecha y responde con claridad. "Swear" significa jurar/prometer.'
+      },
+      qa2: {
+        topic: 'Nombre Legal',
+        question: '¿Cuál es tu nombre legal actual y has usado otros nombres desde tu nacimiento?',
+        sample: '"Mi nombre legal actual es [Nombre Apellido]. Antes de casarme, mi apellido de soltera era [Apellido]."',
+        tip: 'Usa el nombre exacto de tu Green Card / acta de nacimiento, y menciona cualquier apellido de soltera o variación incluida en tu N-400.'
+      },
+      qa3: {
+        topic: 'Nacimiento y Ciudadanía',
+        question: '¿Cuál es tu fecha de nacimiento y dónde naciste?',
+        sample: '"Nací el [Mes Día, Año] en [Ciudad, País]."',
+        tip: 'Practica decir claramente en inglés el mes, el día y el año de cuatro dígitos.'
+      },
+      qa4: {
+        topic: 'Dirección Actual',
+        question: '¿Cuál es tu dirección actual y cuánto tiempo has vivido allí?',
+        sample: '"Vivo en [Calle, Ciudad, Estado, Código Postal]. Vivo allí desde [Mes Año]."',
+        tip: 'Si te mudaste en los últimos 5 años, repasa también tu dirección anterior y las fechas aproximadas.'
+      },
+      qa5: {
+        topic: 'Empleo',
+        question: '¿Dónde trabajas actualmente o a qué te dedicas durante el día?',
+        sample: '"Actualmente trabajo en [Empresa] como [Puesto]." (o "Estoy jubilado/a / soy ama de casa.")',
+        tip: 'Mantenlo sencillo y asegúrate de que coincida con lo que escribiste en tu Formulario N-400.'
+      },
+      qa6: {
+        topic: 'Familia',
+        question: '¿Cuál es tu estado civil actual y tienes hijos?',
+        sample: '"Estoy [casado/soltero/divorciado/viudo]. Tengo [número] hijos."',
+        tip: 'Prepárate para decir el nombre de tu cónyuge y los nombres y fechas de nacimiento de tus hijos si te lo preguntan.'
+      },
+      qa7: {
+        topic: 'Historial de Viajes',
+        question: '¿Has realizado viajes fuera de los Estados Unidos en los últimos 5 años?',
+        sample: '"Sí, viajé a [País] del [Fecha] al [Fecha] para visitar familia." (o "No, no he salido de EE. UU.")',
+        tip: 'Enfócate en viajes de 24 horas o más, especialmente tu viaje más reciente y cualquiera posterior a enviar el N-400.'
+      },
+      qa8: {
+        topic: 'Juramento',
+        question: '¿Apoyas la Constitución y la forma de gobierno de EE. UU., y estás dispuesto(a) a prestar el Juramento de Lealtad completo?',
+        sample: '"Sí, apoyo la Constitución y estoy dispuesto(a) a prestar el Juramento de Lealtad completo."',
+        tip: 'Prepárate para explicar en una frase simple qué es la Constitución ("the supreme law of the land") o qué es el Juramento ("a promise of loyalty to the United States").'
+      }
+    };
+
+    const ES_DRILL = {
+      d1: {
+        prompt: 'El oficial pregunta: "Have you EVER claimed to be a U.S. citizen?" ¿Qué significa "claimed to be a U.S. citizen"?',
+        options: ['Solicitar una Green Card en una oficina de USCIS', 'Decir o escribir que eras ciudadano estadounidense cuando no lo eras', 'Visitar Estados Unidos con visa de turista'],
+        explanation: 'Significa decir o escribir que eras ciudadano estadounidense cuando no lo eras. Responde siempre con honestidad según tu historial.'
+      },
+      d2: {
+        prompt: 'El oficial pregunta: "Have you EVER advocated the overthrow of any government..." ¿Qué significa "advocated"?',
+        options: ['Apoyar y promover una idea o causa', 'Votar en una elección local', 'Trabajar como abogado o juez'],
+        explanation: 'En el Formulario N-400, "advocated" significa apoyar y promover.'
+      },
+      d3: {
+        prompt: '¿Qué significa "Have you EVER..." en el Formulario N-400?',
+        options: ['Solo en los últimos 5 años', 'Solo desde que te mudaste a Estados Unidos', 'En cualquier momento de toda tu vida'],
+        explanation: '"Have you EVER" siempre significa en cualquier momento de toda tu vida, desde que naciste hasta hoy.'
+      },
+      d4: {
+        prompt: 'Si el oficial pregunta qué significa "habitually" (como en "habitual drunkard"), ¿cuál es el mejor significado simple?',
+        options: ['Una vez por accidente', 'A menudo, con frecuencia o por costumbre', 'En una ceremonia formal'],
+        explanation: 'USCIS define "habitually" como a menudo, con frecuencia o hacer algo por costumbre.'
+      },
+      d5: {
+        prompt: 'El Formulario N-400 pregunta sobre "sabotage." ¿Qué significa "sabotage"?',
+        options: ['Dañar, perjudicar o destruir deliberadamente propiedades u operaciones', 'Olvidar pagar una multa de estacionamiento', 'Viajar sin pasaporte'],
+        explanation: 'Sabotaje significa dañar, perjudicar o destruir intencionalmente propiedades u operaciones.'
+      },
+      d6: {
+        prompt: '¿Qué significa "genocide" en el Formulario N-400?',
+        options: ['Negarse a unirse a un partido político', 'Intentar destruir intencionalmente a un grupo nacional, étnico, racial o religioso', 'Mudarse a otro país por trabajo'],
+        explanation: 'Genocidio es intentar destruir intencionalmente a todo un grupo nacional, étnico, racial o religioso.'
+      },
+      d7: {
+        prompt: '¿Qué significa "bear arms on behalf of the United States"?',
+        options: ['Votar en elecciones federales', 'Portar armas y luchar en el ejército de EE. UU. si la ley lo exige', 'Pagar impuestos estatales y federales'],
+        explanation: '"Bear arms" significa portar armas para defender a Estados Unidos en el ejército si la ley lo requiere.'
+      },
+      d8: {
+        prompt: '¿Qué es "noncombatant service" en las Fuerzas Armadas de EE. UU.?',
+        options: ['Servir en las fuerzas armadas sin combatir ni portar armas (como apoyo médico o logístico)', 'Trabajar en una empresa privada', 'Servir como jurado en un tribunal'],
+        explanation: 'El servicio no combatiente significa ayudar a las Fuerzas Armadas en funciones sin combate (como atención médica, alimentos o logística) cuando la ley lo exige.'
+      },
+      d9: {
+        prompt: '¿Cuándo se convierte oficialmente en ciudadano estadounidense un solicitante de naturalización?',
+        options: ['El día en que envía el Formulario N-400', 'Justo después de la cita de huellas biométricas', 'Cuando presta el Juramento de Lealtad'],
+        explanation: 'Según USCIS, te conviertes oficialmente en ciudadano estadounidense cuando prestas el Juramento de Lealtad.'
+      },
+      d10: {
+        prompt: '¿Qué secciones del Formulario N-400 debes dejar EN BLANCO al presentarlo y completar solo en la entrevista?',
+        options: ['Tu nombre y dirección', 'Las secciones de Firma en la Entrevista y Juramento de Lealtad', 'Tu historial de viajes fuera de Estados Unidos'],
+        explanation: 'Deja en blanco las secciones de firma en la entrevista y Juramento de Lealtad hasta que el oficial de USCIS te indique firmarlas.'
+      }
+    };
+
+    const ES_ELIGIBILITY = [
+      'Tener al menos 18 años al presentar el Formulario N-400',
+      'Ser Residente Permanente Legal (Green Card) durante al menos 5 años (o 3 años si estás casado/a y vives con un ciudadano estadounidense)',
+      'Residencia continua en EE. UU. durante el período requerido de 5 años (o 3 años)',
+      'Haber vivido en tu estado o distrito de USCIS al menos 3 meses antes de presentar la solicitud',
+      'Demostrar buen carácter moral',
+      'Demostrar apego a los principios de la Constitución de EE. UU.',
+      'Conocimiento básico de educación cívica e inglés (salvo excepción por edad/residencia o discapacidad)',
+      'Estar dispuesto(a) a prestar el Juramento de Lealtad a los Estados Unidos'
+    ];
+
+    const ES_PREP = {
+      c1: 'Leer completa mi copia del Formulario N-400 que presenté',
+      c2: 'Practicar decir claramente en inglés mi nombre legal completo, fecha de nacimiento y dirección actual',
+      c3: 'Revisar las fechas de cualquier viaje fuera de EE. UU. (especialmente viajes después de enviar la solicitud)',
+      c4: 'Repasar mis direcciones, empleos y datos familiares de los últimos 5 años para que coincidan con mi formulario',
+      c5: 'Practicar explicar en inglés sencillo las palabras difíciles de las preguntas "Have you EVER..."',
+      c6: 'Leer y escuchar el Juramento de Lealtad y comprender sus 3 promesas principales',
+      c7: 'Reunir los documentos originales requeridos (Green Card, pasaportes, identificaciones, actas de matrimonio/divorcio si aplica)'
+    };
+
+    const ES_OATH_TEXT = 'Declaro por la presente, bajo juramento, que renuncio y abjuro absoluta y enteramente de toda lealtad y fidelidad a cualquier príncipe, potentado, estado o soberanía extranjera de quien o de la cual haya sido hasta ahora súbdito o ciudadano; que apoyaré y defenderé la Constitución y las leyes de los Estados Unidos de América contra todos los enemigos, extranjeros y nacionales; que guardaré verdadera fe y lealtad a las mismas; que portaré armas en defensa de los Estados Unidos cuando lo exija la ley; que prestaré servicio no combatiente en las Fuerzas Armadas de los Estados Unidos cuando lo exija la ley; que realizaré trabajos de importancia nacional bajo dirección civil cuando lo exija la ley; y que asumo esta obligación libremente, sin ninguna reserva mental ni propósito de evasión; así me ayude Dios.';
+
+    const CIVICS_100 = [{"n": 1, "cat": "gov", "star": false, "q_en": "What is the supreme law of the land?", "a_en": ["the Constitution"], "q_es": "¿Cuál es la ley suprema de la nación?", "a_es": ["la Constitución"]}, {"n": 2, "cat": "gov", "star": false, "q_en": "What does the Constitution do?", "a_en": ["sets up the government", "defines the government", "protects basic rights of Americans"], "q_es": "¿Qué hace la Constitución?", "a_es": ["establece el gobierno", "define el gobierno", "protege los derechos básicos de los ciudadanos estadounidenses"]}, {"n": 3, "cat": "gov", "star": false, "q_en": "The idea of self-government is in the first three words of the Constitution. What are these words?", "a_en": ["We the People"], "q_es": "Las primeras tres palabras de la Constitución contienen la idea del autogobierno (de que el pueblo se gobierna a sí mismo). ¿Cuáles son estas palabras?", "a_es": ["Nosotros, el pueblo"]}, {"n": 4, "cat": "gov", "star": false, "q_en": "What is an amendment?", "a_en": ["a change (to the Constitution)", "an addition (to the Constitution)"], "q_es": "¿Qué es una enmienda?", "a_es": ["un cambio (a la Constitución)", "una adición (a la Constitución)"]}, {"n": 5, "cat": "gov", "star": false, "q_en": "What do we call the first ten amendments to the Constitution?", "a_en": ["the Bill of Rights"], "q_es": "¿Con qué nombre se conocen las primeras diez enmiendas a la Constitución?", "a_es": ["la Carta de Derechos"]}, {"n": 6, "cat": "gov", "star": true, "q_en": "What is one right or freedom from the First Amendment?", "a_en": ["speech", "religion", "assembly", "press", "petition the government"], "q_es": "¿Cuál es un derecho o libertad que la Primera Enmienda garantiza?", "a_es": ["expresión", "religión", "reunión", "prensa", "peticionar al gobierno"]}, {"n": 7, "cat": "gov", "star": false, "q_en": "How many amendments does the Constitution have?", "a_en": ["twenty-seven (27)"], "q_es": "¿Cuántas enmiendas tiene la Constitución?", "a_es": ["veintisiete (27)"]}, {"n": 8, "cat": "gov", "star": false, "q_en": "What did the Declaration of Independence do?", "a_en": ["announced our independence (from Great Britain)", "declared our independence (from Great Britain)", "said that the United States is free (from Great Britain)"], "q_es": "¿Qué hizo la Declaración de Independencia?", "a_es": ["anunció nuestra independencia (de Gran Bretaña)", "declaró nuestra independencia (de Gran Bretaña)", "dijo que los Estados Unidos se independizó (de Gran Bretaña)"]}, {"n": 9, "cat": "gov", "star": false, "q_en": "What are two rights in the Declaration of Independence?", "a_en": ["life", "liberty", "pursuit of happiness"], "q_es": "¿Cuáles son dos derechos en la Declaración de la Independencia?", "a_es": ["la vida", "la libertad", "la búsqueda de la felicidad"]}, {"n": 10, "cat": "gov", "star": false, "q_en": "What is freedom of religion?", "a_en": ["You can practice any religion, or not practice a religion."], "q_es": "¿En qué consiste la libertad de religión?", "a_es": ["Se puede practicar cualquier religión o no practicar ninguna."]}, {"n": 11, "cat": "gov", "star": true, "q_en": "What is the economic system in the United States?", "a_en": ["capitalist economy", "market economy"], "q_es": "¿Cuál es el sistema económico de los Estados Unidos?", "a_es": ["economía capitalista", "economía de mercado"]}, {"n": 12, "cat": "gov", "star": false, "q_en": "What is the “rule of law”?", "a_en": ["Everyone must follow the law.", "Leaders must obey the law.", "Government must obey the law.", "No one is above the law."], "q_es": "¿En qué consiste el “estado de derecho” (ley y orden)?", "a_es": ["Todos deben obedecer la ley", "Los líderes deben obedecer la ley", "El gobierno debe obedecer la ley", "Nadie está por encima de la ley"]}, {"n": 13, "cat": "gov", "star": true, "q_en": "Name one branch or part of the government.", "a_en": ["Congress", "legislative", "President", "executive", "the courts", "judicial"], "q_es": "Nombre una rama o parte del gobierno.", "a_es": ["Congreso / Poder legislativo", "Presidente / Poder ejecutivo", "Los tribunales / Poder judicial"]}, {"n": 14, "cat": "gov", "star": false, "q_en": "What stops one branch of government from becoming too powerful?", "a_en": ["checks and balances", "separation of powers"], "q_es": "¿Qué es lo que evita que una rama del gobierno se vuelva demasiado poderosa?", "a_es": ["pesos y contrapesos", "separación de poderes"]}, {"n": 15, "cat": "gov", "star": false, "q_en": "Who is in charge of the executive branch?", "a_en": ["the President"], "q_es": "¿Quién está a cargo de la rama ejecutiva?", "a_es": ["el Presidente"]}, {"n": 16, "cat": "gov", "star": false, "q_en": "Who makes federal laws?", "a_en": ["Congress", "Senate and House (of Representatives)", "(U.S. or national) legislature"], "q_es": "¿Quién crea las leyes federales?", "a_es": ["el Congreso", "el Senado y la Cámara (de Representantes)", "la legislatura (nacional o de los Estados Unidos)"]}, {"n": 17, "cat": "gov", "star": true, "q_en": "What are the two parts of the U.S. Congress?", "a_en": ["the Senate and House (of Representatives)"], "q_es": "¿Cuáles son las dos partes que integran el Congreso de los Estados Unidos?", "a_es": ["el Senado y la Cámara (de Representantes)"]}, {"n": 18, "cat": "gov", "star": false, "q_en": "How many U.S. Senators are there?", "a_en": ["one hundred (100)"], "q_es": "¿Cuántos senadores de los Estados Unidos hay?", "a_es": ["cien (100)"]}, {"n": 19, "cat": "gov", "star": false, "q_en": "We elect a U.S. Senator for how many years?", "a_en": ["six (6)"], "q_es": "¿De cuántos años es el término de elección de un senador de los Estados Unidos?", "a_es": ["seis (6)"]}, {"n": 20, "cat": "gov", "star": true, "q_en": "Who is one of your state's U.S. Senators now?", "a_en": ["Answers will vary by state. (Check senate.gov or uscis.gov/citizenship/testupdates; D.C. & U.S. territories have no U.S. Senators.)"], "q_es": "Nombre a uno de los senadores actuales del estado donde usted vive.", "a_es": ["Las respuestas variarán según su estado. (Los residentes de D.C. y territorios de EE. UU. no tienen senadores federales.)"]}, {"n": 21, "cat": "gov", "star": false, "q_en": "The House of Representatives has how many voting members?", "a_en": ["four hundred thirty-five (435)"], "q_es": "¿Cuántos miembros votantes tiene la Cámara de Representantes?", "a_es": ["cuatrocientos treinta y cinco (435)"]}, {"n": 22, "cat": "gov", "star": false, "q_en": "We elect a U.S. Representative for how many years?", "a_en": ["two (2)"], "q_es": "¿De cuántos años es el término de elección de un representante de los Estados Unidos?", "a_es": ["dos (2)"]}, {"n": 23, "cat": "gov", "star": false, "q_en": "Name your U.S. Representative.", "a_en": ["Answers will vary by district. (Check house.gov using your ZIP code.)"], "q_es": "Dé el nombre de su representante a nivel nacional.", "a_es": ["Las respuestas variarán según su distrito. (Verifique en house.gov con su código postal.)"]}, {"n": 24, "cat": "gov", "star": false, "q_en": "Who does a U.S. Senator represent?", "a_en": ["all people of the state"], "q_es": "¿A quiénes representa un senador de los Estados Unidos?", "a_es": ["a todas las personas del estado"]}, {"n": 25, "cat": "gov", "star": false, "q_en": "Why do some states have more Representatives than other states?", "a_en": ["(because of) the state's population", "(because) they have more people", "(because) some states have more people"], "q_es": "¿Por qué tienen algunos estados más representantes que otros?", "a_es": ["(debido a) la población del estado", "(debido a que) tienen más gente", "(debido a que) algunos estados tienen más gente"]}, {"n": 26, "cat": "gov", "star": false, "q_en": "We elect a President for how many years?", "a_en": ["four (4)"], "q_es": "¿De cuántos años es el término de elección de un presidente?", "a_es": ["cuatro (4)"]}, {"n": 27, "cat": "gov", "star": true, "q_en": "In what month do we vote for President?", "a_en": ["November"], "q_es": "¿En qué mes votamos por un nuevo presidente?", "a_es": ["noviembre"]}, {"n": 28, "cat": "gov", "star": true, "q_en": "What is the name of the President of the United States now?", "a_en": ["Donald Trump (Verify current official at uscis.gov/citizenship/testupdates)"], "q_es": "¿Cómo se llama el actual Presidente de los Estados Unidos?", "a_es": ["Donald Trump (Verifique en uscis.gov/es/ciudadania/actualizacionesalexamen)"]}, {"n": 29, "cat": "gov", "star": false, "q_en": "What is the name of the Vice President of the United States now?", "a_en": ["JD Vance (Verify current official at uscis.gov/citizenship/testupdates)"], "q_es": "¿Cómo se llama el actual Vicepresidente de los Estados Unidos?", "a_es": ["JD Vance (Verifique en uscis.gov/es/ciudadania/actualizacionesalexamen)"]}, {"n": 30, "cat": "gov", "star": false, "q_en": "If the President can no longer serve, who becomes President?", "a_en": ["the Vice President"], "q_es": "Si el Presidente ya no puede cumplir sus funciones, ¿quién se convierte en Presidente?", "a_es": ["el Vicepresidente"]}, {"n": 31, "cat": "gov", "star": false, "q_en": "If both the President and the Vice President can no longer serve, who becomes President?", "a_en": ["the Speaker of the House"], "q_es": "Si tanto el Presidente como el Vicepresidente ya no pueden cumplir sus funciones, ¿quién se convierte en Presidente?", "a_es": ["el Presidente de la Cámara de Representantes"]}, {"n": 32, "cat": "gov", "star": false, "q_en": "Who is the Commander in Chief of the military?", "a_en": ["the President"], "q_es": "¿Quién es el Comandante en Jefe de las Fuerzas Armadas?", "a_es": ["el Presidente"]}, {"n": 33, "cat": "gov", "star": false, "q_en": "Who signs bills to become laws?", "a_en": ["the President"], "q_es": "¿Quién firma los proyectos de ley para convertirlos en ley?", "a_es": ["el Presidente"]}, {"n": 34, "cat": "gov", "star": false, "q_en": "Who vetoes bills?", "a_en": ["the President"], "q_es": "¿Quién veta los proyectos de ley?", "a_es": ["el Presidente"]}, {"n": 35, "cat": "gov", "star": false, "q_en": "What does the President's Cabinet do?", "a_en": ["advises the President"], "q_es": "¿Qué hace el Gabinete del Presidente?", "a_es": ["asesora al Presidente"]}, {"n": 36, "cat": "gov", "star": false, "q_en": "What are two Cabinet-level positions?", "a_en": ["Secretary of Agriculture", "Secretary of Commerce", "Secretary of Defense", "Secretary of Education", "Secretary of Energy", "Secretary of Health and Human Services", "Secretary of Homeland Security", "Secretary of Housing and Urban Development", "Secretary of the Interior", "Secretary of Labor", "Secretary of State", "Secretary of Transportation", "Secretary of the Treasury", "Secretary of Veterans Affairs", "Attorney General", "Vice President"], "q_es": "¿Cuáles son dos puestos a nivel de gabinete?", "a_es": ["Secretario de Agricultura, Comercio, Defensa, Educación, Energía, Salud y Servicios Humanos, Seguridad Nacional, Vivienda, Interior, Trabajo, Estado, Transporte, Tesoro, Asuntos de los Veteranos", "Procurador General", "Vicepresidente"]}, {"n": 37, "cat": "gov", "star": false, "q_en": "What does the judicial branch do?", "a_en": ["reviews laws", "explains laws", "resolves disputes (disagreements)", "decides if a law goes against the Constitution"], "q_es": "¿Qué hace la rama judicial?", "a_es": ["revisa las leyes", "explica las leyes", "resuelve disputas (desacuerdos)", "decide si una ley va en contra de la Constitución"]}, {"n": 38, "cat": "gov", "star": false, "q_en": "What is the highest court in the United States?", "a_en": ["the Supreme Court"], "q_es": "¿Cuál es el tribunal más alto de los Estados Unidos?", "a_es": ["la Corte Suprema"]}, {"n": 39, "cat": "gov", "star": false, "q_en": "How many justices are on the Supreme Court?", "a_en": ["nine (9) (Verify at uscis.gov/citizenship/testupdates)"], "q_es": "¿Cuántos jueces hay en la Corte Suprema?", "a_es": ["nueve (9) (Verifique en uscis.gov/es/ciudadania/actualizacionesalexamen)"]}, {"n": 40, "cat": "gov", "star": false, "q_en": "Who is the Chief Justice of the United States now?", "a_en": ["John Roberts (Verify at uscis.gov/citizenship/testupdates)"], "q_es": "¿Quién es el presidente actual de la Corte Suprema de los Estados Unidos?", "a_es": ["John Roberts (Verifique en uscis.gov/es/ciudadania/actualizacionesalexamen)"]}, {"n": 41, "cat": "gov", "star": false, "q_en": "Under our Constitution, some powers belong to the federal government. What is one power of the federal government?", "a_en": ["to print money", "to declare war", "to create an army", "to make treaties"], "q_es": "De acuerdo a nuestra Constitución, algunos poderes pertenecen al gobierno federal. ¿Cuál es un poder del gobierno federal?", "a_es": ["imprimir dinero", "declarar la guerra", "crear un ejército", "suscribir tratados"]}, {"n": 42, "cat": "gov", "star": false, "q_en": "Under our Constitution, some powers belong to the states. What is one power of the states?", "a_en": ["provide schooling and education", "provide protection (police)", "provide safety (fire departments)", "give a driver's license", "approve zoning and land use"], "q_es": "De acuerdo a nuestra Constitución, algunos poderes pertenecen a los estados. ¿Cuál es un poder de los estados?", "a_es": ["proveer escuelas y educación", "proveer protección (policía)", "proveer seguridad (cuerpos de bomberos)", "conceder licencias de conducir", "aprobar la zonificación y uso de la tierra"]}, {"n": 43, "cat": "gov", "star": false, "q_en": "Who is the Governor of your state now?", "a_en": ["Answers will vary by state. (D.C. does not have a Governor.)"], "q_es": "¿Quién es el gobernador actual de su estado?", "a_es": ["Las respuestas variarán según su estado. (D.C. no tiene gobernador.)"]}, {"n": 44, "cat": "gov", "star": true, "q_en": "What is the capital of your state?", "a_en": ["Answers will vary by state. (D.C. is not a state and does not have a capital.)"], "q_es": "¿Cuál es la capital de su estado?", "a_es": ["Las respuestas variarán según su estado. (D.C. no es un estado y no tiene capital.)"]}, {"n": 45, "cat": "gov", "star": true, "q_en": "What are the two major political parties in the United States?", "a_en": ["Democratic and Republican"], "q_es": "¿Cuáles son los dos principales partidos políticos de los Estados Unidos?", "a_es": ["Demócrata y Republicano"]}, {"n": 46, "cat": "gov", "star": false, "q_en": "What is the political party of the President now?", "a_en": ["Republican (Party) (Verify at uscis.gov/citizenship/testupdates)"], "q_es": "¿Cuál es el partido político del Presidente actual?", "a_es": ["Partido Republicano (Verifique en uscis.gov/es/ciudadania/actualizacionesalexamen)"]}, {"n": 47, "cat": "gov", "star": false, "q_en": "What is the name of the Speaker of the House of Representatives now?", "a_en": ["Mike Johnson (119th Congress — verify current Speaker at uscis.gov/citizenship/testupdates)"], "q_es": "¿Cómo se llama el Presidente actual de la Cámara de Representantes?", "a_es": ["Mike Johnson (119.º Congreso — verifique en uscis.gov/es/ciudadania/actualizacionesalexamen)"]}, {"n": 48, "cat": "rights", "star": false, "q_en": "There are four amendments to the Constitution about who can vote. Describe one of them.", "a_en": ["Citizens eighteen (18) and older (can vote).", "You don't have to pay (a poll tax) to vote.", "Any citizen can vote. (Women and men can vote.)", "A male citizen of any race (can vote)."], "q_es": "Existen cuatro enmiendas a la Constitución sobre quién puede votar. Describa una de ellas.", "a_es": ["Ciudadanos de dieciocho (18) años en adelante (pueden votar).", "No se exige pagar un impuesto para votar (poll tax).", "Cualquier ciudadano puede votar (mujeres y hombres).", "Un hombre ciudadano de cualquier raza (puede votar)."]}, {"n": 49, "cat": "rights", "star": true, "q_en": "What is one responsibility that is only for United States citizens?", "a_en": ["serve on a jury", "vote in a federal election"], "q_es": "¿Cuál es una responsabilidad que corresponde sólo a los ciudadanos de los Estados Unidos?", "a_es": ["prestar servicio en un jurado", "votar en una elección federal"]}, {"n": 50, "cat": "rights", "star": false, "q_en": "Name one right only for United States citizens.", "a_en": ["vote in a federal election", "run for federal office"], "q_es": "¿Cuál es un derecho que pueden ejercer sólo los ciudadanos de los Estados Unidos?", "a_es": ["votar en una elección federal", "postularse a un cargo político federal"]}, {"n": 51, "cat": "rights", "star": false, "q_en": "What are two rights of everyone living in the United States?", "a_en": ["freedom of expression", "freedom of speech", "freedom of assembly", "freedom to petition the government", "freedom of religion", "the right to bear arms"], "q_es": "¿Cuáles son dos derechos que pueden ejercer todas las personas que viven en los Estados Unidos?", "a_es": ["libertad de expresión", "libertad de la palabra", "libertad de reunión", "libertad para peticionar al gobierno", "libertad de religión", "derecho a portar armas"]}, {"n": 52, "cat": "rights", "star": false, "q_en": "What do we show loyalty to when we say the Pledge of Allegiance?", "a_en": ["the United States", "the flag"], "q_es": "¿A qué demostramos nuestra lealtad cuando decimos el Juramento de Lealtad (Pledge of Allegiance)?", "a_es": ["a los Estados Unidos", "a la bandera"]}, {"n": 53, "cat": "rights", "star": false, "q_en": "What is one promise you make when you become a United States citizen?", "a_en": ["give up loyalty to other countries", "defend the Constitution and laws of the United States", "obey the laws of the United States", "serve in the U.S. military (if needed)", "serve (do important work for) the nation (if needed)", "be loyal to the United States"], "q_es": "¿Cuál es una promesa que usted hace cuando se convierte en ciudadano de los Estados Unidos?", "a_es": ["renunciar a la lealtad a otros países", "defender la Constitución y las leyes de EE. UU.", "obedecer las leyes de EE. UU.", "prestar servicio en las Fuerzas Armadas (de ser necesario)", "realizar trabajo importante para la nación (de ser necesario)", "ser leal a los Estados Unidos"]}, {"n": 54, "cat": "rights", "star": true, "q_en": "How old do citizens have to be to vote for President?", "a_en": ["eighteen (18) and older"], "q_es": "¿Cuántos años tienen que tener los ciudadanos para votar por el Presidente?", "a_es": ["dieciocho (18) años en adelante"]}, {"n": 55, "cat": "rights", "star": false, "q_en": "What are two ways that Americans can participate in their democracy?", "a_en": ["vote", "join a political party", "help with a campaign", "join a civic group", "join a community group", "give an elected official your opinion on an issue", "call Senators and Representatives", "publicly support or oppose an issue or policy", "run for office", "write to a newspaper"], "q_es": "¿Cuáles son dos maneras mediante las cuales los ciudadanos americanos pueden participar en su democracia?", "a_es": ["votar", "afiliarse a un partido político", "ayudar en una campaña", "unirse a un grupo cívico o comunitario", "compartir su opinión con un oficial electo", "llamar a senadores y representantes", "apoyar u oponerse públicamente a una política", "postularse a un cargo político", "escribir a un periódico"]}, {"n": 56, "cat": "rights", "star": true, "q_en": "When is the last day you can send in federal income tax forms?", "a_en": ["April 15"], "q_es": "¿Cuál es la fecha límite para enviar la declaración federal de impuestos sobre ingresos?", "a_es": ["el 15 de abril"]}, {"n": 57, "cat": "rights", "star": false, "q_en": "When must all men register for the Selective Service?", "a_en": ["at age eighteen (18)", "between eighteen (18) and twenty-six (26)"], "q_es": "¿Cuándo deben inscribirse todos los hombres en el Servicio Selectivo?", "a_es": ["a la edad de dieciocho (18) años", "entre los dieciocho (18) y veintiséis (26) años de edad"]}, {"n": 58, "cat": "history", "star": false, "q_en": "What is one reason colonists came to America?", "a_en": ["freedom", "political liberty", "religious freedom", "economic opportunity", "practice their religion", "escape persecution"], "q_es": "¿Cuál es una razón por la que los colonos vinieron a América?", "a_es": ["libertad", "libertad política", "libertad religiosa", "oportunidad económica", "para practicar su religión", "para huir de la persecución"]}, {"n": 59, "cat": "history", "star": false, "q_en": "Who lived in America before the Europeans arrived?", "a_en": ["American Indians", "Native Americans"], "q_es": "¿Quiénes vivían en lo que hoy conocemos como los Estados Unidos antes de la llegada de los europeos?", "a_es": ["Indios americanos", "Nativos americanos"]}, {"n": 60, "cat": "history", "star": false, "q_en": "What group of people was taken to America and sold as slaves?", "a_en": ["Africans", "people from Africa"], "q_es": "¿Qué grupo de personas fue traído a los Estados Unidos y vendidos como esclavos?", "a_es": ["Africanos", "gente de África"]}, {"n": 61, "cat": "history", "star": false, "q_en": "Why did the colonists fight the British?", "a_en": ["because of high taxes (taxation without representation)", "because the British army stayed in their houses (boarding, quartering)", "because they didn't have self-government"], "q_es": "¿Por qué lucharon los colonos contra los británicos?", "a_es": ["debido a los impuestos altos (impuestos sin representación)", "el ejército británico estaba en sus casas (alojándose, acuartelándose)", "porque no tenían gobierno propio"]}, {"n": 62, "cat": "history", "star": false, "q_en": "Who wrote the Declaration of Independence?", "a_en": ["(Thomas) Jefferson"], "q_es": "¿Quién escribió la Declaración de Independencia?", "a_es": ["(Thomas) Jefferson"]}, {"n": 63, "cat": "history", "star": false, "q_en": "When was the Declaration of Independence adopted?", "a_en": ["July 4, 1776"], "q_es": "¿Cuándo fue adoptada la Declaración de Independencia?", "a_es": ["el 4 de julio de 1776"]}, {"n": 64, "cat": "history", "star": false, "q_en": "There were 13 original states. Name three.", "a_en": ["New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South Carolina, Georgia"], "q_es": "Había 13 estados originales. Nombre tres.", "a_es": ["Nueva Hampshire, Massachusetts, Rhode Island, Connecticut, Nueva York, Nueva Jersey, Pensilvania, Delaware, Maryland, Virginia, Carolina del Norte, Carolina del Sur, Georgia"]}, {"n": 65, "cat": "history", "star": false, "q_en": "What happened at the Constitutional Convention?", "a_en": ["The Constitution was written.", "The Founding Fathers wrote the Constitution."], "q_es": "¿Qué ocurrió en la Convención Constitucional?", "a_es": ["Se redactó la Constitución.", "Los Padres Fundadores redactaron la Constitución."]}, {"n": 66, "cat": "history", "star": false, "q_en": "When was the Constitution written?", "a_en": ["1787"], "q_es": "¿Cuándo fue redactada la Constitución?", "a_es": ["1787"]}, {"n": 67, "cat": "history", "star": false, "q_en": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.", "a_en": ["(James) Madison", "(Alexander) Hamilton", "(John) Jay", "Publius"], "q_es": "Los escritos conocidos como “Los Documentos Federalistas” respaldaron la aprobación de la Constitución de los Estados Unidos. Nombre uno de sus autores.", "a_es": ["(James) Madison", "(Alexander) Hamilton", "(John) Jay", "Publius"]}, {"n": 68, "cat": "history", "star": false, "q_en": "What is one thing Benjamin Franklin is famous for?", "a_en": ["U.S. diplomat", "oldest member of the Constitutional Convention", "first Postmaster General of the United States", "writer of “Poor Richard's Almanac”", "started the first free libraries"], "q_es": "Mencione una razón por la que es famoso Benjamin Franklin.", "a_es": ["diplomático americano", "el miembro de mayor edad de la Convención Constitucional", "primer Director General de Correos de EE. UU.", "autor de “Poor Richard's Almanac”", "fundó las primeras bibliotecas gratuitas"]}, {"n": 69, "cat": "history", "star": false, "q_en": "Who is the “Father of Our Country”?", "a_en": ["(George) Washington"], "q_es": "¿Quién se conoce como el “Padre de Nuestra Nación”?", "a_es": ["(George) Washington"]}, {"n": 70, "cat": "history", "star": true, "q_en": "Who was the first President?", "a_en": ["(George) Washington"], "q_es": "¿Quién fue el primer Presidente?", "a_es": ["(George) Washington"]}, {"n": 71, "cat": "history", "star": false, "q_en": "What territory did the United States buy from France in 1803?", "a_en": ["the Louisiana Territory", "Louisiana"], "q_es": "¿Qué territorio compró Estados Unidos a Francia en 1803?", "a_es": ["el territorio de Louisiana", "Louisiana"]}, {"n": 72, "cat": "history", "star": false, "q_en": "Name one war fought by the United States in the 1800s.", "a_en": ["War of 1812", "Mexican-American War", "Civil War", "Spanish-American War"], "q_es": "Mencione una guerra en la que peleó los Estados Unidos durante los años 1800.", "a_es": ["la Guerra de 1812", "la Guerra entre México y los Estados Unidos", "la Guerra Civil", "la Guerra Hispano-Estadounidense"]}, {"n": 73, "cat": "history", "star": false, "q_en": "Name the U.S. war between the North and the South.", "a_en": ["the Civil War", "the War between the States"], "q_es": "Dé el nombre de la guerra entre el Norte y el Sur de los Estados Unidos.", "a_es": ["la Guerra Civil", "la Guerra entre los Estados"]}, {"n": 74, "cat": "history", "star": false, "q_en": "Name one problem that led to the Civil War.", "a_en": ["slavery", "economic reasons", "states' rights"], "q_es": "Mencione un problema que condujo a la Guerra Civil.", "a_es": ["esclavitud", "razones económicas", "derechos de los estados"]}, {"n": 75, "cat": "history", "star": true, "q_en": "What was one important thing that Abraham Lincoln did?", "a_en": ["freed the slaves (Emancipation Proclamation)", "saved (or preserved) the Union", "led the United States during the Civil War"], "q_es": "¿Cuál fue una cosa importante que hizo Abraham Lincoln?", "a_es": ["liberó a los esclavos (Proclamación de la Emancipación)", "salvó (o preservó) la Unión", "presidió los Estados Unidos durante la Guerra Civil"]}, {"n": 76, "cat": "history", "star": false, "q_en": "What did the Emancipation Proclamation do?", "a_en": ["freed the slaves", "freed slaves in the Confederacy", "freed slaves in the Confederate states", "freed slaves in most Southern states"], "q_es": "¿Qué hizo la Proclamación de la Emancipación?", "a_es": ["liberó a los esclavos", "liberó a los esclavos de la Confederación", "liberó a los esclavos en los estados de la Confederación", "liberó a los esclavos en la mayoría de los estados del sur"]}, {"n": 77, "cat": "history", "star": false, "q_en": "What did Susan B. Anthony do?", "a_en": ["fought for women's rights", "fought for civil rights"], "q_es": "¿Qué hizo Susan B. Anthony?", "a_es": ["luchó por los derechos de la mujer", "luchó por los derechos civiles"]}, {"n": 78, "cat": "history", "star": true, "q_en": "Name one war fought by the United States in the 1900s.", "a_en": ["World War I", "World War II", "Korean War", "Vietnam War", "(Persian) Gulf War"], "q_es": "Mencione una guerra durante los años 1900 en la que peleó los Estados Unidos.", "a_es": ["la Primera Guerra Mundial", "la Segunda Guerra Mundial", "la Guerra de Corea", "la Guerra de Vietnam", "la Guerra del Golfo (Pérsico)"]}, {"n": 79, "cat": "history", "star": false, "q_en": "Who was President during World War I?", "a_en": ["(Woodrow) Wilson"], "q_es": "¿Quién era el presidente durante la Primera Guerra Mundial?", "a_es": ["(Woodrow) Wilson"]}, {"n": 80, "cat": "history", "star": false, "q_en": "Who was President during the Great Depression and World War II?", "a_en": ["(Franklin) Roosevelt"], "q_es": "¿Quién era presidente durante la Gran Depresión y la Segunda Guerra Mundial?", "a_es": ["(Franklin) Roosevelt"]}, {"n": 81, "cat": "history", "star": false, "q_en": "Who did the United States fight in World War II?", "a_en": ["Japan, Germany, and Italy"], "q_es": "¿Contra qué países peleó Estados Unidos en la Segunda Guerra Mundial?", "a_es": ["Japón, Alemania e Italia"]}, {"n": 82, "cat": "history", "star": false, "q_en": "Before he was President, Eisenhower was a general. What war was he in?", "a_en": ["World War II"], "q_es": "Antes de ser presidente, Eisenhower era general. ¿En qué guerra participó?", "a_es": ["Segunda Guerra Mundial"]}, {"n": 83, "cat": "history", "star": false, "q_en": "During the Cold War, what was the main concern of the United States?", "a_en": ["Communism"], "q_es": "Durante la Guerra Fría, ¿cuál era la principal preocupación de los Estados Unidos?", "a_es": ["Comunismo"]}, {"n": 84, "cat": "history", "star": false, "q_en": "What movement tried to end racial discrimination?", "a_en": ["civil rights (movement)"], "q_es": "¿Qué movimiento trató de poner fin a la discriminación racial?", "a_es": ["(el movimiento de) derechos civiles"]}, {"n": 85, "cat": "history", "star": true, "q_en": "What did Martin Luther King, Jr. do?", "a_en": ["fought for civil rights", "worked for equality for all Americans"], "q_es": "¿Qué hizo Martin Luther King, Jr.?", "a_es": ["luchó por los derechos civiles", "trabajó por la igualdad de todos los ciudadanos americanos"]}, {"n": 86, "cat": "history", "star": false, "q_en": "What major event happened on September 11, 2001, in the United States?", "a_en": ["Terrorists attacked the United States."], "q_es": "¿Qué suceso de gran magnitud ocurrió el 11 de septiembre de 2001 en los Estados Unidos?", "a_es": ["Terroristas atacaron los Estados Unidos."]}, {"n": 87, "cat": "history", "star": false, "q_en": "Name one American Indian tribe in the United States.", "a_en": ["Cherokee, Navajo, Sioux, Chippewa, Choctaw, Pueblo, Apache, Iroquois, Creek, Blackfeet, Seminole, Cheyenne, Arawak, Shawnee, Mohegan, Huron, Oneida, Lakota, Crow, Teton, Hopi, Inuit"], "q_es": "Mencione una tribu de indios americanos en los Estados Unidos.", "a_es": ["Cherokee, Navajo, Sioux, Chippewa, Choctaw, Pueblo, Apache, Iroquois, Creek, Blackfeet, Seminole, Cheyenne, Arawak, Shawnee, Mohegan, Huron, Oneida, Lakota, Crow, Teton, Hopi, Inuit"]}, {"n": 88, "cat": "geo", "star": false, "q_en": "Name one of the two longest rivers in the United States.", "a_en": ["Missouri (River)", "Mississippi (River)"], "q_es": "Mencione uno de los dos ríos más largos en los Estados Unidos.", "a_es": ["(el Río) Missouri", "(el Río) Mississippi"]}, {"n": 89, "cat": "geo", "star": false, "q_en": "What ocean is on the West Coast of the United States?", "a_en": ["Pacific (Ocean)"], "q_es": "¿Qué océano está en la costa oeste de los Estados Unidos?", "a_es": ["(el Océano) Pacífico"]}, {"n": 90, "cat": "geo", "star": false, "q_en": "What ocean is on the East Coast of the United States?", "a_en": ["Atlantic (Ocean)"], "q_es": "¿Qué océano está en la costa este de los Estados Unidos?", "a_es": ["(el Océano) Atlántico"]}, {"n": 91, "cat": "geo", "star": false, "q_en": "Name one U.S. territory.", "a_en": ["Puerto Rico", "U.S. Virgin Islands", "American Samoa", "Northern Mariana Islands", "Guam"], "q_es": "Dé el nombre de un territorio de los Estados Unidos.", "a_es": ["Puerto Rico", "Islas Vírgenes de Estados Unidos", "Samoa Estadounidense", "Islas Marianas del Norte", "Guam"]}, {"n": 92, "cat": "geo", "star": false, "q_en": "Name one state that borders Canada.", "a_en": ["Maine, New Hampshire, Vermont, New York, Pennsylvania, Ohio, Michigan, Minnesota, North Dakota, Montana, Idaho, Washington, Alaska"], "q_es": "Mencione un estado que tiene frontera con Canadá.", "a_es": ["Maine, Nueva Hampshire, Vermont, Nueva York, Pensilvania, Ohio, Michigan, Minnesota, Dakota del Norte, Montana, Idaho, Washington, Alaska"]}, {"n": 93, "cat": "geo", "star": false, "q_en": "Name one state that borders Mexico.", "a_en": ["California", "Arizona", "New Mexico", "Texas"], "q_es": "Mencione un estado que tiene frontera con México.", "a_es": ["California", "Arizona", "Nuevo México", "Texas"]}, {"n": 94, "cat": "geo", "star": true, "q_en": "What is the capital of the United States?", "a_en": ["Washington, D.C."], "q_es": "¿Cuál es la capital de los Estados Unidos?", "a_es": ["Washington, D.C."]}, {"n": 95, "cat": "geo", "star": true, "q_en": "Where is the Statue of Liberty?", "a_en": ["New York (Harbor)", "Liberty Island", "(Also acceptable: New Jersey, near New York City, on the Hudson River)"], "q_es": "¿Dónde está la Estatua de la Libertad?", "a_es": ["(el puerto de) Nueva York", "Liberty Island", "(También aceptable: Nueva Jersey, cerca de la Ciudad de Nueva York, en el Río Hudson)"]}, {"n": 96, "cat": "geo", "star": false, "q_en": "Why does the flag have 13 stripes?", "a_en": ["because there were 13 original colonies", "because the stripes represent the original colonies"], "q_es": "¿Por qué hay 13 franjas en la bandera?", "a_es": ["porque representan las 13 colonias originales", "porque las franjas representan las colonias originales"]}, {"n": 97, "cat": "geo", "star": true, "q_en": "Why does the flag have 50 stars?", "a_en": ["because there is one star for each state", "because each star represents a state", "because there are 50 states"], "q_es": "¿Por qué hay 50 estrellas en la bandera?", "a_es": ["porque hay una estrella por cada estado", "porque cada estrella representa un estado", "porque hay 50 estados"]}, {"n": 98, "cat": "geo", "star": false, "q_en": "What is the name of the national anthem?", "a_en": ["The Star-Spangled Banner"], "q_es": "¿Cómo se llama el himno nacional?", "a_es": ["The Star-Spangled Banner"]}, {"n": 99, "cat": "geo", "star": true, "q_en": "When do we celebrate Independence Day?", "a_en": ["July 4"], "q_es": "¿Cuándo celebramos el Día de la Independencia?", "a_es": ["el 4 de julio"]}, {"n": 100, "cat": "geo", "star": false, "q_en": "Name two national U.S. holidays.", "a_en": ["New Year's Day", "Martin Luther King, Jr. Day", "Presidents' Day", "Memorial Day", "Juneteenth", "Independence Day", "Labor Day", "Columbus Day", "Veterans Day", "Thanksgiving", "Christmas"], "q_es": "Mencione dos días feriados nacionales de los Estados Unidos.", "a_es": ["Año Nuevo", "Día de Martin Luther King, Jr.", "Día de los Presidentes", "Día de la Recordación", "Juneteenth", "Día de la Independencia", "Día del Trabajo", "Día de la Raza (Cristóbal Colón)", "Día de los Veteranos", "Día de Acción de Gracias", "Navidad"]}];
+
+    // =========================================================================
+    // STATE MANAGEMENT & SAFE STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'n400_study_companion_v1';
+
+    function defaultState() {
+      return {
+        activeTab: 'guide',
+        showSpanish: true,
+        largeText: false,
+        slowSpeech: false,
+        reviewedSections: [],
+        expandedSection: 'sec-eligibility',
+        vocabFilter: 'all',
+        vocabIndex: 0,
+        vocabFlipped: false,
+        masteredVocab: [],
+        practiceMode: 'qa',
+        qaIndex: 0,
+        qaShowTip: false,
+        practicedQa: [],
+        drillIndex: 0,
+        drillSelected: null,
+        drillScore: 0,
+        drillAnswered: {},
+        checkedPrep: [],
+        civicsMode: 'study',
+        civicsFilter: 'all',
+        civicsIndex: 0,
+        civicsRevealed: false,
+        civicsSearch: '',
+        masteredCivics: [],
+        civicsTestQueue: [],
+        civicsTestPos: 0,
+        civicsTestRevealed: false,
+        civicsTestScore: 0,
+        modal: null
+      };
+    }
+
+    function loadState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return { ...base, ...parsed, modal: null };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = { ...state, modal: null };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        // Storage unavailable in restricted environments; continue in-memory.
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-msg');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio playback is not supported in this browser.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = state.slowSpeech ? 0.72 : 0.96;
+        window.speechSynthesis.speak(utter);
+        showToast(state.slowSpeech ? 'Reading slowly (0.75x)...' : 'Reading aloud...');
+      } catch (e) {
+        showToast('Could not play audio on this device.');
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function computeReadiness() {
+      const total = FORM_SECTIONS.length + VOCAB_CARDS.length + CIVICS_100.length + PREP_CHECKLIST.length;
+      const done = state.reviewedSections.length + state.masteredVocab.length + state.masteredCivics.length + state.checkedPrep.length;
+      return total > 0 ? Math.round((done / total) * 100) : 0;
+    }
+
+    function getFilteredCivics() {
+      let list = CIVICS_100;
+      if (state.civicsFilter === 'star') list = list.filter(q => q.star);
+      else if (state.civicsFilter === 'review') list = list.filter(q => !state.masteredCivics.includes(q.n));
+      else if (state.civicsFilter !== 'all') list = list.filter(q => q.cat === state.civicsFilter);
+      const qStr = (state.civicsSearch || '').trim().toLowerCase();
+      if (qStr) {
+        list = list.filter(item =>
+          String(item.n) === qStr ||
+          item.q_en.toLowerCase().includes(qStr) ||
+          item.q_es.toLowerCase().includes(qStr) ||
+          item.a_en.some(a => a.toLowerCase().includes(qStr)) ||
+          item.a_es.some(a => a.toLowerCase().includes(qStr))
+        );
+      }
+      return list;
+    }
+
+    function startCivicsTest() {
+      const pool = [...CIVICS_100];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      state.civicsTestQueue = pool.slice(0, 10).map(q => q.n);
+      state.civicsTestPos = 0;
+      state.civicsTestRevealed = false;
+      state.civicsTestScore = 0;
+    }
+
+    function getFilteredVocab() {
+      if (state.vocabFilter === 'review') {
+        return VOCAB_CARDS.filter(c => !state.masteredVocab.includes(c.id));
+      }
+      if (state.vocabFilter === 'all') return VOCAB_CARDS;
+      return VOCAB_CARDS.filter(c => c.category === state.vocabFilter);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+    function renderGuideTab() {
+      const readiness = computeReadiness();
+      const reviewedCount = state.reviewedSections.length;
+
+      const sectionsHtml = FORM_SECTIONS.map(sec => {
+        const isOpen = state.expandedSection === sec.id;
+        const isReviewed = state.reviewedSections.includes(sec.id);
+        const es = ES_SECTIONS[sec.id];
+        return `
+          <div class="bg-white rounded-2xl border ${isReviewed ? 'border-emerald-200' : 'border-slate-200/90'} shadow-xs overflow-hidden transition">
+            <button type="button" data-action="toggle-section" data-id="${sec.id}"
+              class="w-full text-left p-4 flex items-center gap-3 active:bg-slate-50 transition">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isReviewed ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-[#1B365D]'}">
+                <i data-lucide="${isReviewed ? 'check' : sec.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wide ${isReviewed ? 'text-emerald-700' : 'text-blue-700'}">Topic ${sec.step}${state.showSpanish ? ' • Tema ' + sec.step : ''}</span>
+                  ${isReviewed ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">' + (state.showSpanish ? 'Revisado' : 'Reviewed') + '</span>' : ''}
+                </div>
+                <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(sec.title)}</h3>
+                ${state.showSpanish && es ? `<p class="text-xs font-semibold text-blue-700/90 leading-snug">${escapeHtml(es.title)}</p>` : ''}
+                <p class="text-xs text-slate-500 truncate">${escapeHtml(state.showSpanish && es ? es.subtitle : sec.subtitle)}</p>
+              </div>
+              <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5 text-slate-400 shrink-0"></i>
+            </button>
+            ${isOpen ? `
+              <div class="px-4 pb-4 pt-1 border-t border-slate-100 space-y-3">
+                <div class="space-y-1.5">
+                  <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(sec.summary)}</p>
+                  ${state.showSpanish && es ? `<p class="text-sm text-blue-900/85 bg-blue-50/70 rounded-xl p-2.5 leading-relaxed"><span class="font-bold text-[11px] uppercase tracking-wide text-blue-700 mr-1.5">ES</span>${escapeHtml(es.summary)}</p>` : ''}
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3 space-y-2">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">What this section covers${state.showSpanish ? ' • Qué incluye' : ''}</p>
+                  <ul class="space-y-2 text-sm text-slate-700">
+                    ${sec.asks.map((a, i) => `
+                      <li class="flex items-start gap-2">
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#1B365D] shrink-0"></span>
+                        <div class="space-y-0.5">
+                          <div>${escapeHtml(a)}</div>
+                          ${state.showSpanish && es && es.asks[i] ? `<div class="text-xs text-slate-500">${escapeHtml(es.asks[i])}</div>` : ''}
+                        </div>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 flex items-start gap-2.5">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                  <div class="space-y-1 text-sm text-amber-950">
+                    <p><strong class="font-semibold">Interview Tip:</strong> ${escapeHtml(sec.tip)}</p>
+                    ${state.showSpanish && es ? `<p class="text-xs text-amber-900/90"><strong class="font-semibold">Consejo (ES):</strong> ${escapeHtml(es.tip)}</p>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <button type="button" data-action="mark-section" data-id="${sec.id}"
+                    class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.99] ${isReviewed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-[#1B365D] text-white hover:bg-[#122644]'}">
+                    <i data-lucide="${isReviewed ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+                    <span>${isReviewed ? 'Marked as Reviewed' : 'Mark Topic Reviewed'}</span>
+                  </button>
+                  <button type="button" data-action="speak-section" data-id="${sec.id}"
+                    class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center gap-1.5 active:scale-95 transition"
+                    title="Listen to summary">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    <span>Listen</span>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="bg-gradient-to-br from-[#1B365D] to-[#264B82] text-white rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">Overall Study Progress</p>
+              <h2 class="text-2xl font-extrabold mt-0.5">${readiness}% Ready</h2>
+            </div>
+            <div class="text-right text-xs text-blue-100 space-y-0.5">
+              <div><strong class="text-white">${reviewedCount}/${FORM_SECTIONS.length}</strong> N-400 topics</div>
+              <div><strong class="text-white">${state.masteredVocab.length}/${VOCAB_CARDS.length}</strong> vocab</div>
+              <div><strong class="text-white">${state.masteredCivics.length}/100</strong> civics</div>
+              <div><strong class="text-white">${state.checkedPrep.length}/${PREP_CHECKLIST.length}</strong> checklist</div>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+            <div class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: ${readiness}%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-action="go-tab" data-tab="civics"
+              class="py-2 px-3 rounded-xl bg-white text-[#1B365D] hover:bg-blue-50 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="flag" class="w-3.5 h-3.5"></i> 100 Civics Test
+            </button>
+            <button type="button" data-action="go-tab" data-tab="practice"
+              class="py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Mock Interview
+            </button>
+          </div>
+        </section>
+
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Form N-400 Roadmap</h2>
+          <span class="text-xs text-slate-500">Tap any topic to study</span>
+        </div>
+
+        <div class="space-y-2.5">${sectionsHtml}</div>
+
+        <p class="text-xs text-center text-slate-400 pt-2 pb-1 px-2">
+          Educational study prototype based on official USCIS Form N-400 guidance—not legal advice. Verify current forms at uscis.gov.
+        </p>
+      `;
+    }
+
+    function renderVocabTab() {
+      const deck = getFilteredVocab();
+      if (state.vocabIndex >= deck.length) state.vocabIndex = 0;
+      const card = deck[state.vocabIndex];
+      const filters = [
+        { id: 'all', label: `All (${VOCAB_CARDS.length})` },
+        { id: 'general', label: 'Form & Family' },
+        { id: 'moral', label: 'Have You Ever' },
+        { id: 'oath', label: 'Oath' },
+        { id: 'review', label: `Needs Review (${VOCAB_CARDS.length - state.masteredVocab.length})` }
+      ];
+
+      const filterPills = filters.map(f => {
+        const active = state.vocabFilter === f.id;
+        return `
+          <button type="button" data-action="vocab-filter" data-filter="${f.id}"
+            class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ${active ? 'bg-[#1B365D] text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+            ${escapeHtml(f.label)}
+          </button>
+        `;
+      }).join('');
+
+      if (!card) {
+        return `
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${filterPills}</div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3 shadow-xs">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="party-popper" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">All Words Mastered!</h3>
+            <p class="text-sm text-slate-600">You have marked every N-400 vocabulary card as "Got It." Switch back to All to keep reviewing.</p>
+            <button type="button" data-action="vocab-filter" data-filter="all"
+              class="mt-2 px-5 py-2.5 rounded-xl bg-[#1B365D] text-white text-sm font-semibold">
+              Review All Cards
+            </button>
+          </div>
+        `;
+      }
+
+      const isMastered = state.masteredVocab.includes(card.id);
+      const catLabel = card.category === 'general' ? 'Form & Family' : card.category === 'moral' ? 'Have You Ever...' : 'Oath of Allegiance';
+
+      return `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${filterPills}</div>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-semibold text-slate-500">Card ${state.vocabIndex + 1} of ${deck.length}</span>
+          <span class="text-xs font-semibold text-emerald-700">${state.masteredVocab.length}/${VOCAB_CARDS.length} Mastered</span>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="card-flip-wrap">
+          <div class="card-flip-inner ${state.vocabFlipped ? 'is-flipped' : ''}" style="min-height: ${state.showSpanish ? '340px' : '280px'};">
+            <!-- Front -->
+            <div data-action="flip-card" role="button" tabindex="0"
+              class="card-face absolute inset-0 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between cursor-pointer select-none">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-[#1B365D]">${catLabel}</span>
+                ${isMastered ? '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 flex items-center gap-1"><i data-lucide="check" class="w-3 h-3"></i> Got It</span>' : ''}
+              </div>
+              <div class="text-center py-4 space-y-2">
+                <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">${state.showSpanish ? 'Tap to see meaning &amp; Español' : 'Tap card to see meaning'}</p>
+                <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">${escapeHtml(card.term)}</h2>
+                ${state.showSpanish && ES_VOCAB[card.id] ? `<p class="text-sm font-semibold text-blue-700">${escapeHtml(ES_VOCAB[card.id].term)}</p>` : ''}
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <button type="button" data-action="speak-vocab-term"
+                  class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] text-xs font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen (EN)
+                </button>
+                <span class="text-xs font-semibold text-blue-600 flex items-center gap-1">
+                  ${state.showSpanish ? 'Voltear / Flip' : 'Flip for meaning'} <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div data-action="flip-card" role="button" tabindex="0"
+              class="card-face card-face-back absolute inset-0 bg-[#1B365D] text-white rounded-3xl shadow-sm p-5 flex flex-col justify-between cursor-pointer select-none overflow-y-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-blue-100">${state.showSpanish ? 'Meaning • Significado' : 'Plain-Language Meaning'}</span>
+                <span class="text-xs text-blue-200 truncate">${escapeHtml(card.term)}</span>
+              </div>
+              <div class="space-y-2.5 py-2">
+                <p class="text-base font-bold leading-snug text-white">${escapeHtml(card.meaning)}</p>
+                ${state.showSpanish && ES_VOCAB[card.id] ? `
+                  <div class="bg-emerald-500/20 border border-emerald-300/30 rounded-xl p-2.5">
+                    <p class="text-xs font-bold text-emerald-200 uppercase tracking-wide mb-0.5">Español: ${escapeHtml(ES_VOCAB[card.id].term)}</p>
+                    <p class="text-sm text-white leading-snug">${escapeHtml(ES_VOCAB[card.id].meaning)}</p>
+                  </div>
+                ` : ''}
+                <div class="bg-white/10 rounded-xl p-2.5 border border-white/10 space-y-1">
+                  <p class="text-xs font-semibold text-blue-200">In the interview:</p>
+                  <p class="text-xs text-blue-50 italic">${escapeHtml(card.example)}</p>
+                  ${state.showSpanish && ES_VOCAB[card.id] ? `<p class="text-xs text-blue-200/95">${escapeHtml(ES_VOCAB[card.id].example)}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                <button type="button" data-action="speak-vocab-full"
+                  class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen to Meaning
+                </button>
+                <span class="text-xs font-semibold text-blue-200 flex items-center gap-1">
+                  Tap to flip back <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mastery Buttons -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-action="vocab-learning" data-id="${card.id}"
+            class="py-3 px-4 rounded-2xl border ${!isMastered ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-slate-200 bg-white text-slate-700'} font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Still Learning
+          </button>
+          <button type="button" data-action="vocab-mastered" data-id="${card.id}"
+            class="py-3 px-4 rounded-2xl ${isMastered ? 'bg-emerald-600 text-white' : 'bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100'} font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Got It!
+          </button>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" data-action="vocab-prev"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5 hover:bg-slate-50 active:scale-95 transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+          </button>
+          <button type="button" data-action="vocab-next"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5 hover:bg-slate-50 active:scale-95 transition">
+            Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderCivicsTab() {
+      const modeSwitch = `
+        <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button type="button" data-action="civics-mode" data-mode="study"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition ${state.civicsMode === 'study' ? 'bg-white text-[#1B365D] shadow-xs' : 'text-slate-600'}">
+            ${state.showSpanish ? 'Study All 100 • Estudiar' : 'Study All 100'}
+          </button>
+          <button type="button" data-action="civics-mode" data-mode="test"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition ${state.civicsMode === 'test' ? 'bg-white text-[#1B365D] shadow-xs' : 'text-slate-600'}">
+            ${state.showSpanish ? '10-Q Oral Test • Examen' : '10-Question Test'}
+          </button>
+        </div>
+      `;
+
+      if (state.civicsMode === 'test') {
+        if (!state.civicsTestQueue || state.civicsTestQueue.length === 0) {
+          startCivicsTest();
+        }
+        if (state.civicsTestPos >= state.civicsTestQueue.length) {
+          const passed = state.civicsTestScore >= 6;
+          return `
+            ${modeSwitch}
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-2xl ${passed ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'} flex items-center justify-center">
+                <i data-lucide="${passed ? 'trophy' : 'rotate-ccw'}" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider ${passed ? 'text-emerald-700' : 'text-amber-700'}">
+                  ${passed ? (state.showSpanish ? 'Passed! • ¡Aprobado!' : 'Passed!') : (state.showSpanish ? 'Keep Practicing • Sigue practicando' : 'Keep Practicing')}
+                </p>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">${state.civicsTestScore} / 10</h2>
+                <p class="text-sm text-slate-600 mt-1">
+                  ${passed
+                    ? 'You answered 6 or more correctly—the passing score on the 100-question USCIS civics test.'
+                    : 'You need 6 out of 10 correct to pass the USCIS civics test. Try another random set of 10!'}
+                </p>
+                ${state.showSpanish ? `<p class="text-xs text-slate-500 mt-1">${passed ? 'Contestaste 6 o más correctamente (el puntaje para aprobar el examen cívico de 100 preguntas).' : 'Necesitas 6 de 10 correctas para aprobar. ¡Intenta otro examen de 10 preguntas!'}</p>` : ''}
+              </div>
+              <button type="button" data-action="civics-test-restart"
+                class="w-full py-3 px-4 rounded-xl bg-[#1B365D] text-white font-bold text-sm hover:bg-[#122644] transition">
+                ${state.showSpanish ? 'New 10-Question Test • Nuevo Examen' : 'Start New 10-Question Test'}
+              </button>
+            </div>
+          `;
+        }
+
+        const qNum = state.civicsTestQueue[state.civicsTestPos];
+        const q = CIVICS_100.find(item => item.n === qNum) || CIVICS_100[0];
+        return `
+          ${modeSwitch}
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-semibold text-slate-500">Test Question ${state.civicsTestPos + 1} of 10 (USCIS #${q.n})</span>
+            <span class="text-xs font-bold text-emerald-700">Score: ${state.civicsTestScore}/10 (Pass: 6)</span>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-[#1B365D]">Question #${q.n}${q.star ? ' ★ 65/20' : ''}</span>
+              <button type="button" data-action="speak-civics-test"
+                class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Question
+              </button>
+            </div>
+
+            <div class="space-y-2 py-1">
+              <h2 class="text-xl font-bold text-slate-900 leading-snug">${escapeHtml(q.q_en)}</h2>
+              ${state.showSpanish ? `<p class="text-sm text-blue-900 bg-blue-50/80 rounded-xl p-2.5"><span class="font-bold text-[11px] uppercase text-blue-700 mr-1.5">ES</span>${escapeHtml(q.q_es)}</p>` : ''}
+            </div>
+
+            ${state.civicsTestRevealed ? `
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wide text-emerald-700">Official USCIS Accepted Answer(s)</p>
+                <ul class="space-y-1 text-sm font-semibold text-emerald-950">
+                  ${q.a_en.map(a => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span><span>${escapeHtml(a)}</span></li>`).join('')}
+                </ul>
+                ${state.showSpanish ? `
+                  <div class="pt-2 border-t border-emerald-200/80">
+                    <p class="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-1">Español</p>
+                    <ul class="space-y-1 text-xs text-emerald-900">
+                      ${q.a_es.map(a => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span>${escapeHtml(a)}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-action="civics-test-mark" data-correct="0"
+                  class="py-3 px-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-sm">
+                  Needs Review
+                </button>
+                <button type="button" data-action="civics-test-mark" data-correct="1"
+                  class="py-3 px-3 rounded-xl bg-emerald-600 text-white font-bold text-sm">
+                  I Got It Right!
+                </button>
+              </div>
+            ` : `
+              <p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3">
+                ${state.showSpanish ? 'Responde en voz alta y luego toca abajo para verificar la respuesta oficial.' : 'Say your answer out loud first, then tap below to check the official USCIS answer.'}
+              </p>
+              <button type="button" data-action="civics-test-reveal"
+                class="w-full py-3 px-4 rounded-xl bg-[#1B365D] text-white font-bold text-sm hover:bg-[#122644] transition">
+                ${state.showSpanish ? 'Show Official Answer • Ver Respuesta' : 'Show Official Answer'}
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      // Study All 100 Mode
+      const list = getFilteredCivics();
+      if (state.civicsIndex >= list.length) state.civicsIndex = 0;
+      const item = list[state.civicsIndex];
+
+      const filters = [
+        { id: 'all', label: 'All (100)' },
+        { id: 'star', label: '★ 65/20 (20)' },
+        { id: 'gov', label: 'Government (47)' },
+        { id: 'rights', label: 'Rights (10)' },
+        { id: 'history', label: 'History (30)' },
+        { id: 'geo', label: 'Geo & Symbols (13)' },
+        { id: 'review', label: `Needs Review (${100 - state.masteredCivics.length})` }
+      ];
+
+      const filterPills = filters.map(f => {
+        const active = state.civicsFilter === f.id;
+        return `
+          <button type="button" data-action="civics-filter" data-filter="${f.id}"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-[#1B365D] text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+            ${escapeHtml(f.label)}
+          </button>
+        `;
+      }).join('');
+
+      const searchBar = `
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="civics-search-input" type="search" value="${escapeHtml(state.civicsSearch || '')}"
+            placeholder="${state.showSpanish ? 'Search #1-100 or keyword / Buscar pregunta...' : 'Search #1-100 or keyword (e.g. Constitution)...'}"
+            class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-[#1B365D]" />
+        </div>
+      `;
+
+      if (!item) {
+        return `
+          ${modeSwitch}
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${filterPills}</div>
+          ${searchBar}
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3">
+            <p class="text-sm font-semibold text-slate-700">No matching civics questions found.</p>
+            <button type="button" data-action="civics-clear-search"
+              class="px-4 py-2 rounded-xl bg-[#1B365D] text-white text-xs font-bold">Show All 100 Questions</button>
+          </div>
+        `;
+      }
+
+      const isMastered = state.masteredCivics.includes(item.n);
+      const catNames = {
+        gov: 'American Government',
+        rights: 'Rights & Responsibilities',
+        history: 'American History',
+        geo: 'Geography, Symbols & Holidays'
+      };
+
+      return `
+        ${modeSwitch}
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${filterPills}</div>
+        ${searchBar}
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-semibold text-slate-500">Showing ${state.civicsIndex + 1} of ${list.length} (USCIS #${item.n})</span>
+          <span class="text-xs font-semibold text-emerald-700">${state.masteredCivics.length}/100 Mastered</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border ${isMastered ? 'border-emerald-200' : 'border-slate-200/90'} shadow-xs p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-[#1B365D]">#${item.n} • ${catNames[item.cat]}</span>
+              ${item.star ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">★ 65/20</span>' : ''}
+            </div>
+            <button type="button" data-action="speak-civics-study"
+              class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] text-xs font-bold flex items-center gap-1.5 shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+            </button>
+          </div>
+
+          <div class="space-y-2 py-1">
+            <h2 class="text-xl font-bold text-slate-900 leading-snug">${escapeHtml(item.q_en)}</h2>
+            ${state.showSpanish ? `<p class="text-sm text-blue-900 bg-blue-50/80 rounded-xl p-2.5"><span class="font-bold text-[11px] uppercase text-blue-700 mr-1.5">ES</span>${escapeHtml(item.q_es)}</p>` : ''}
+          </div>
+
+          ${state.civicsRevealed ? `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-emerald-700">Official Answer(s)</p>
+                <button type="button" data-action="speak-civics-answer"
+                  class="text-xs font-bold text-emerald-800 flex items-center gap-1 hover:underline">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen Answer
+                </button>
+              </div>
+              <ul class="space-y-1 text-sm font-semibold text-emerald-950">
+                ${item.a_en.map(a => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span><span>${escapeHtml(a)}</span></li>`).join('')}
+              </ul>
+              ${state.showSpanish ? `
+                <div class="pt-2 border-t border-emerald-200/80">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-1">Respuesta en Español</p>
+                  <ul class="space-y-1 text-xs text-emerald-900">
+                    ${item.a_es.map(a => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span>${escapeHtml(a)}</span></li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <button type="button" data-action="civics-reveal"
+              class="w-full py-3 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] font-bold text-sm transition">
+              ${state.showSpanish ? 'Show Official Answer • Ver Respuesta' : 'Show Official Answer'}
+            </button>
+          `}
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" data-action="civics-learning" data-num="${item.n}"
+              class="py-2.5 px-3 rounded-xl border ${!isMastered ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-slate-200 bg-white text-slate-700'} font-bold text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Still Learning
+            </button>
+            <button type="button" data-action="civics-mastered" data-num="${item.n}"
+              class="py-2.5 px-3 rounded-xl ${isMastered ? 'bg-emerald-600 text-white' : 'bg-emerald-50 border border-emerald-200 text-emerald-800'} font-bold text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Got It!
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" data-action="civics-prev"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+          </button>
+          <button type="button" data-action="civics-next"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5">
+            Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-center text-slate-400 px-2">
+          Official USCIS 100 Civics Questions (2008 test). ★ = 65/20 special consideration. Always check uscis.gov/citizenship/testupdates before your interview.
+        </p>
+      `;
+    }
+
+    function renderPracticeTab() {
+      const modeSwitch = `
+        <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button type="button" data-action="practice-mode" data-mode="qa"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition ${state.practiceMode === 'qa' ? 'bg-white text-[#1B365D] shadow-xs' : 'text-slate-600'}">
+            Officer Interview Q&amp;A
+          </button>
+          <button type="button" data-action="practice-mode" data-mode="drill"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition ${state.practiceMode === 'drill' ? 'bg-white text-[#1B365D] shadow-xs' : 'text-slate-600'}">
+            Have You Ever &amp; Oath Quiz
+          </button>
+        </div>
+      `;
+
+      if (state.practiceMode === 'qa') {
+        const q = INTERVIEW_QA[state.qaIndex] || INTERVIEW_QA[0];
+        const isPracticed = state.practicedQa.includes(q.id);
+        return `
+          ${modeSwitch}
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-semibold text-slate-500">Question ${state.qaIndex + 1} of ${INTERVIEW_QA.length}</span>
+            <span class="text-xs font-semibold text-emerald-700">${state.practicedQa.length}/${INTERVIEW_QA.length} Practiced</span>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-[#1B365D]">${escapeHtml(q.topic)}</span>
+              <button type="button" data-action="speak-qa"
+                class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Officer
+              </button>
+            </div>
+
+            <div class="py-2 space-y-2">
+              <p class="text-xs font-semibold text-slate-400 uppercase">USCIS Officer says${state.showSpanish ? ' • El oficial dice' : ''}:</p>
+              <h2 class="text-xl font-bold text-slate-900 leading-snug">“${escapeHtml(q.question)}”</h2>
+              ${state.showSpanish && ES_QA[q.id] ? `<p class="text-sm text-blue-900 bg-blue-50/80 rounded-xl p-2.5"><span class="font-bold text-[11px] uppercase text-blue-700 mr-1.5">ES</span>“${escapeHtml(ES_QA[q.id].question)}”</p>` : ''}
+            </div>
+
+            <p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3">
+              ${state.showSpanish ? 'Practica responder en voz alta en inglés antes de ver el ejemplo. (Practice answering out loud first.)' : 'Practice answering out loud in your own words before revealing the sample answer.'}
+            </p>
+
+            ${state.qaShowTip ? `
+              <div class="space-y-2.5 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-1">
+                  <p class="text-xs font-bold uppercase text-emerald-700">Example Answer${state.showSpanish ? ' • Ejemplo' : ''}</p>
+                  <p class="text-sm font-medium text-emerald-950">${escapeHtml(q.sample)}</p>
+                  ${state.showSpanish && ES_QA[q.id] ? `<p class="text-xs text-emerald-800">${escapeHtml(ES_QA[q.id].sample)}</p>` : ''}
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-1">
+                  <p class="text-xs font-bold uppercase text-amber-700">Helpful Tip${state.showSpanish ? ' • Consejo' : ''}</p>
+                  <p class="text-sm text-amber-950">${escapeHtml(q.tip)}</p>
+                  ${state.showSpanish && ES_QA[q.id] ? `<p class="text-xs text-amber-900">${escapeHtml(ES_QA[q.id].tip)}</p>` : ''}
+                </div>
+              </div>
+            ` : `
+              <button type="button" data-action="toggle-qa-tip"
+                class="w-full py-3 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] font-bold text-sm transition">
+                Show Sample Answer &amp; Tip
+              </button>
+            `}
+
+            <button type="button" data-action="mark-qa-practiced" data-id="${q.id}"
+              class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition ${isPracticed ? 'bg-emerald-600 text-white' : 'bg-[#1B365D] text-white hover:bg-[#122644]'}">
+              <i data-lucide="${isPracticed ? 'check-circle-2' : 'mic'}" class="w-4 h-4"></i>
+              <span>${isPracticed ? 'Practiced Out Loud' : 'I Practiced Answering This'}</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="qa-prev"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+            </button>
+            <button type="button" data-action="qa-next"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5">
+              Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      // Drill Mode
+      const answeredCount = Object.keys(state.drillAnswered).length;
+      if (state.drillIndex >= DRILL_QUESTIONS.length) {
+        const pct = Math.round((state.drillScore / DRILL_QUESTIONS.length) * 100);
+        return `
+          ${modeSwitch}
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="trophy" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Quiz Complete</p>
+              <h2 class="text-3xl font-extrabold text-slate-900 mt-1">${state.drillScore} / ${DRILL_QUESTIONS.length}</h2>
+              <p class="text-sm text-slate-600 mt-1">${pct >= 80 ? 'Great job! You have a strong grasp of these N-400 terms.' : 'Nice work practicing! Try another round to lock in the tricky terms.'}</p>
+            </div>
+            <button type="button" data-action="drill-restart"
+              class="w-full py-3 px-4 rounded-xl bg-[#1B365D] text-white font-bold text-sm hover:bg-[#122644] transition">
+              Restart 10-Question Quiz
+            </button>
+          </div>
+        `;
+      }
+
+      const d = DRILL_QUESTIONS[state.drillIndex];
+      const hasAnswered = state.drillSelected !== null;
+      const isCorrect = hasAnswered && state.drillSelected === d.correct;
+
+      const optionsHtml = d.options.map((opt, idx) => {
+        let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-blue-50/60';
+        if (hasAnswered) {
+          if (idx === d.correct) {
+            cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+          } else if (idx === state.drillSelected) {
+            cls = 'bg-rose-50 border-rose-400 text-rose-900';
+          } else {
+            cls = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+        }
+        const esOpt = ES_DRILL[d.id] && ES_DRILL[d.id].options[idx];
+        return `
+          <button type="button" data-action="drill-choose" data-idx="${idx}" ${hasAnswered ? 'disabled' : ''}
+            class="w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-2.5 ${cls}">
+            <span class="w-6 h-6 rounded-full border border-current/25 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+            <div class="space-y-0.5">
+              <div>${escapeHtml(opt)}</div>
+              ${state.showSpanish && esOpt ? `<div class="text-xs opacity-80">${escapeHtml(esOpt)}</div>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const esDrill = ES_DRILL[d.id];
+      return `
+        ${modeSwitch}
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-semibold text-slate-500">Question ${state.drillIndex + 1} of ${DRILL_QUESTIONS.length}</span>
+          <span class="text-xs font-semibold text-[#1B365D]">Score: ${state.drillScore}/${answeredCount}</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">${escapeHtml(d.tag)}</span>
+            <button type="button" data-action="speak-drill"
+              class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(d.prompt)}</h2>
+            ${state.showSpanish && esDrill ? `<p class="text-xs text-blue-900 bg-blue-50/80 rounded-xl p-2.5"><span class="font-bold uppercase text-blue-700 mr-1">ES</span>${escapeHtml(esDrill.prompt)}</p>` : ''}
+          </div>
+
+          <div class="space-y-2.5">${optionsHtml}</div>
+
+          ${hasAnswered ? `
+            <div class="rounded-xl p-3.5 border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'} text-sm space-y-1">
+              <p class="font-bold">${isCorrect ? (state.showSpanish ? 'Correct! • ¡Correcto!' : 'Correct!') : (state.showSpanish ? 'Good to review • Para repasar:' : 'Good to review:')}</p>
+              <p>${escapeHtml(d.explanation)}</p>
+              ${state.showSpanish && esDrill ? `<p class="text-xs opacity-90 pt-0.5">${escapeHtml(esDrill.explanation)}</p>` : ''}
+            </div>
+            <button type="button" data-action="drill-next"
+              class="w-full py-3 px-4 rounded-xl bg-[#1B365D] text-white font-bold text-sm hover:bg-[#122644] transition">
+              ${state.drillIndex + 1 < DRILL_QUESTIONS.length ? 'Next Question' : 'See Final Score'}
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderReadyTab() {
+      const checklistHtml = PREP_CHECKLIST.map(item => {
+        const checked = state.checkedPrep.includes(item.id);
+        return `
+          <button type="button" data-action="toggle-prep" data-id="${item.id}"
+            class="w-full text-left p-3.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-slate-200'} flex items-start gap-3 transition active:scale-[0.99]">
+            <div class="w-5 h-5 rounded-md mt-0.5 flex items-center justify-center shrink-0 border ${checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'}">
+              ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </div>
+            <div class="space-y-0.5">
+              <span class="block text-sm ${checked ? 'line-through text-slate-500' : 'text-slate-800 font-medium'}">${escapeHtml(item.text)}</span>
+              ${state.showSpanish && ES_PREP[item.id] ? `<span class="block text-xs ${checked ? 'line-through text-slate-400' : 'text-slate-500'}">${escapeHtml(ES_PREP[item.id])}</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <!-- Interview Checklist -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Interview Prep Checklist</h2>
+            <span class="text-xs font-semibold text-emerald-700">${state.checkedPrep.length}/${PREP_CHECKLIST.length} Done</span>
+          </div>
+          <div class="space-y-2">${checklistHtml}</div>
+        </section>
+
+        <!-- Oath of Allegiance -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-xl bg-red-50 text-[#B22234] flex items-center justify-center shrink-0">
+                <i data-lucide="flag" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">The Oath of Allegiance</h3>
+                <p class="text-xs text-slate-500">Official USCIS Naturalization Oath</p>
+              </div>
+            </div>
+            <button type="button" data-action="speak-oath"
+              class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1B365D] text-xs font-bold flex items-center gap-1.5 shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Read Aloud
+            </button>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+            “${escapeHtml(OATH_TEXT)}”
+          </p>
+          ${state.showSpanish ? `
+            <div class="bg-blue-50/70 rounded-xl p-3.5 border border-blue-100 space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wide text-blue-700">Traducción al Español (Referencia)</p>
+              <p class="text-xs text-blue-950 leading-relaxed">“${escapeHtml(ES_OATH_TEXT)}”</p>
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-blue-50/70 rounded-xl p-2">
+              <p class="text-[11px] font-bold text-[#1B365D]">1. Renounce</p>
+              <p class="text-[11px] text-slate-600">Foreign allegiances</p>
+            </div>
+            <div class="bg-blue-50/70 rounded-xl p-2">
+              <p class="text-[11px] font-bold text-[#1B365D]">2. Support</p>
+              <p class="text-[11px] text-slate-600">U.S. Constitution</p>
+            </div>
+            <div class="bg-blue-50/70 rounded-xl p-2">
+              <p class="text-[11px] font-bold text-[#1B365D]">3. Serve</p>
+              <p class="text-[11px] text-slate-600">When required by law</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- General Eligibility Summary -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-[#1B365D]"></i>
+            General Eligibility Requirements (USCIS)
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            ${ELIGIBILITY_ITEMS.map((it, idx) => `
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <div class="space-y-0.5">
+                  <div>${escapeHtml(it)}</div>
+                  ${state.showSpanish && ES_ELIGIBILITY[idx] ? `<div class="text-xs text-slate-500">${escapeHtml(ES_ELIGIBILITY[idx])}</div>` : ''}
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        </section>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" data-action="open-iphone-modal"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="smartphone" class="w-4 h-4"></i> Add to iPhone Guide
+          </button>
+          <button type="button" data-action="open-reset-modal"
+            class="py-2.5 px-3.5 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Reset
+          </button>
+        </div>
+      `;
+    }
+
+    function renderModal() {
+      const root = document.getElementById('modal-root');
+      if (!state.modal) {
+        root.classList.add('hidden');
+        root.innerHTML = '';
+        return;
+      }
+      root.classList.remove('hidden');
+
+      if (state.modal === 'iphone') {
+        root.innerHTML = `
+          <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="smartphone" class="w-5 h-5 text-[#1B365D]"></i>
+                Add to iPhone Home Screen
+              </h3>
+              <button type="button" data-action="close-modal" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-sm text-slate-600">Once you host this HTML file online (for example on GitHub Pages or Netlify), your mom can install it like an app in 3 taps:</p>
+            <ol class="space-y-2.5 text-sm text-slate-800">
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-[#1B365D] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <span>Open the web link in <strong>Safari</strong> on her iPhone.${state.showSpanish ? '<br><span class="text-xs text-slate-500">Abre el enlace en Safari en tu iPhone.</span>' : ''}</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-[#1B365D] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <span>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.${state.showSpanish ? '<br><span class="text-xs text-slate-500">Toca el ícono Compartir (cuadro con flecha hacia arriba).</span>' : ''}</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-[#1B365D] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <span>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.${state.showSpanish ? '<br><span class="text-xs text-slate-500">Baja y toca Agregar a pantalla de inicio, luego Agregar.</span>' : ''}</span>
+              </li>
+            </ol>
+            <button type="button" data-action="close-modal"
+              class="w-full py-3 rounded-xl bg-[#1B365D] text-white font-bold text-sm">
+              Got It
+            </button>
+          </div>
+        `;
+      } else if (state.modal === 'reset') {
+        root.innerHTML = `
+          <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">Reset Study Progress?</h3>
+            <p class="text-sm text-slate-600">This clears your reviewed topics, mastered flashcards, quiz score, and checklist checkmarks on this device.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-action="close-modal"
+                class="py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Cancel</button>
+              <button type="button" data-action="confirm-reset"
+                class="py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">Reset All</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function render() {
+      document.body.classList.toggle('large-text', state.largeText);
+      const speedLabel = document.getElementById('speech-speed-label');
+      const sizeLabel = document.getElementById('text-size-label');
+      const esBtn = document.getElementById('btn-spanish');
+      const esLabel = document.getElementById('spanish-label');
+      const subtitle = document.getElementById('header-subtitle');
+      if (speedLabel) speedLabel.textContent = state.slowSpeech ? '0.75x' : '1.0x';
+      if (sizeLabel) sizeLabel.textContent = state.largeText ? 'A-' : 'A+';
+      if (esLabel) esLabel.textContent = state.showSpanish ? 'ES: ON' : 'ES';
+      if (esBtn) {
+        esBtn.classList.toggle('bg-emerald-500/90', state.showSpanish);
+        esBtn.classList.toggle('hover:bg-emerald-500', state.showSpanish);
+        esBtn.classList.toggle('bg-white/10', !state.showSpanish);
+        esBtn.classList.toggle('hover:bg-white/20', !state.showSpanish);
+      }
+      if (subtitle) {
+        subtitle.textContent = state.showSpanish ? 'U.S. Naturalization • Preparación N-400' : 'U.S. Naturalization Prep';
+      }
+
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'guide') main.innerHTML = renderGuideTab();
+      else if (state.activeTab === 'vocab') main.innerHTML = renderVocabTab();
+      else if (state.activeTab === 'civics') main.innerHTML = renderCivicsTab();
+      else if (state.activeTab === 'practice') main.innerHTML = renderPracticeTab();
+      else if (state.activeTab === 'ready') main.innerHTML = renderReadyTab();
+
+      document.querySelectorAll('#nav-tabs .nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('text-[#1B365D]', active);
+        btn.classList.toggle('bg-blue-50', active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+
+      renderModal();
+      saveState();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    document.getElementById('btn-spanish').addEventListener('click', () => {
+      state.showSpanish = !state.showSpanish;
+      showToast(state.showSpanish ? 'Traducciones en español activadas' : 'English-only mode');
+      render();
+    });
+
+    document.getElementById('btn-speech-speed').addEventListener('click', () => {
+      state.slowSpeech = !state.slowSpeech;
+      showToast(state.slowSpeech ? 'Voice speed set to Slow (0.75x)' : 'Voice speed set to Normal (1.0x)');
+      render();
+    });
+
+    document.getElementById('btn-text-size').addEventListener('click', () => {
+      state.largeText = !state.largeText;
+      showToast(state.largeText ? 'Larger text enabled' : 'Standard text size');
+      render();
+    });
+
+    document.getElementById('btn-iphone-guide').addEventListener('click', () => {
+      state.modal = 'iphone';
+      render();
+    });
+
+    document.getElementById('nav-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (!btn) return;
+      stopSpeech();
+      state.activeTab = btn.dataset.tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    });
+
+    document.getElementById('main-content').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === 'go-tab') {
+        state.activeTab = btn.dataset.tab;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+        return;
+      }
+      if (action === 'toggle-section') {
+        const id = btn.dataset.id;
+        state.expandedSection = state.expandedSection === id ? null : id;
+        render();
+        return;
+      }
+      if (action === 'mark-section') {
+        const id = btn.dataset.id;
+        if (state.reviewedSections.includes(id)) {
+          state.reviewedSections = state.reviewedSections.filter(x => x !== id);
+        } else {
+          state.reviewedSections = [...state.reviewedSections, id];
+          showToast('Topic marked as reviewed!');
+        }
+        render();
+        return;
+      }
+      if (action === 'speak-section') {
+        const sec = FORM_SECTIONS.find(s => s.id === btn.dataset.id);
+        if (sec) speakText(`${sec.title}. ${sec.summary} Interview tip: ${sec.tip}`);
+        return;
+      }
+      if (action === 'vocab-filter') {
+        state.vocabFilter = btn.dataset.filter;
+        state.vocabIndex = 0;
+        state.vocabFlipped = false;
+        render();
+        return;
+      }
+      if (action === 'speak-vocab-term') {
+        e.stopPropagation();
+        const deck = getFilteredVocab();
+        const card = deck[state.vocabIndex];
+        if (card) speakText(card.term);
+        return;
+      }
+      if (action === 'speak-vocab-full') {
+        e.stopPropagation();
+        const deck = getFilteredVocab();
+        const card = deck[state.vocabIndex];
+        if (card) speakText(`${card.term}. ${card.meaning}`);
+        return;
+      }
+      if (action === 'flip-card') {
+        state.vocabFlipped = !state.vocabFlipped;
+        render();
+        return;
+      }
+      if (action === 'vocab-mastered') {
+        const id = btn.dataset.id;
+        if (!state.masteredVocab.includes(id)) {
+          state.masteredVocab = [...state.masteredVocab, id];
+        }
+        const deck = getFilteredVocab();
+        state.vocabFlipped = false;
+        if (deck.length > 0) {
+          state.vocabIndex = (state.vocabIndex + 1) % deck.length;
+        }
+        showToast('Marked as Got It!');
+        render();
+        return;
+      }
+      if (action === 'vocab-learning') {
+        const id = btn.dataset.id;
+        state.masteredVocab = state.masteredVocab.filter(x => x !== id);
+        const deck = getFilteredVocab();
+        state.vocabFlipped = false;
+        if (deck.length > 0) {
+          state.vocabIndex = (state.vocabIndex + 1) % deck.length;
+        }
+        showToast('Saved for more practice');
+        render();
+        return;
+      }
+      if (action === 'vocab-next') {
+        const deck = getFilteredVocab();
+        if (deck.length > 0) {
+          state.vocabIndex = (state.vocabIndex + 1) % deck.length;
+          state.vocabFlipped = false;
+          render();
+        }
+        return;
+      }
+      if (action === 'vocab-prev') {
+        const deck = getFilteredVocab();
+        if (deck.length > 0) {
+          state.vocabIndex = (state.vocabIndex - 1 + deck.length) % deck.length;
+          state.vocabFlipped = false;
+          render();
+        }
+        return;
+      }
+      if (action === 'practice-mode') {
+        stopSpeech();
+        state.practiceMode = btn.dataset.mode;
+        render();
+        return;
+      }
+      if (action === 'speak-qa') {
+        const q = INTERVIEW_QA[state.qaIndex];
+        if (q) speakText(q.question);
+        return;
+      }
+      if (action === 'toggle-qa-tip') {
+        state.qaShowTip = !state.qaShowTip;
+        render();
+        return;
+      }
+      if (action === 'mark-qa-practiced') {
+        const id = btn.dataset.id;
+        if (state.practicedQa.includes(id)) {
+          state.practicedQa = state.practicedQa.filter(x => x !== id);
+        } else {
+          state.practicedQa = [...state.practicedQa, id];
+          showToast('Great practice!');
+        }
+        render();
+        return;
+      }
+      if (action === 'qa-next') {
+        stopSpeech();
+        state.qaIndex = (state.qaIndex + 1) % INTERVIEW_QA.length;
+        state.qaShowTip = false;
+        render();
+        return;
+      }
+      if (action === 'qa-prev') {
+        stopSpeech();
+        state.qaIndex = (state.qaIndex - 1 + INTERVIEW_QA.length) % INTERVIEW_QA.length;
+        state.qaShowTip = false;
+        render();
+        return;
+      }
+      if (action === 'speak-drill') {
+        const d = DRILL_QUESTIONS[state.drillIndex];
+        if (d) speakText(d.prompt);
+        return;
+      }
+      if (action === 'drill-choose') {
+        if (state.drillSelected !== null) return;
+        const idx = Number(btn.dataset.idx);
+        const d = DRILL_QUESTIONS[state.drillIndex];
+        state.drillSelected = idx;
+        state.drillAnswered[d.id] = idx === d.correct;
+        if (idx === d.correct) state.drillScore += 1;
+        render();
+        return;
+      }
+      if (action === 'drill-next') {
+        stopSpeech();
+        state.drillIndex += 1;
+        state.drillSelected = null;
+        render();
+        return;
+      }
+      if (action === 'drill-restart') {
+        state.drillIndex = 0;
+        state.drillSelected = null;
+        state.drillScore = 0;
+        state.drillAnswered = {};
+        render();
+        return;
+      }
+      if (action === 'toggle-prep') {
+        const id = btn.dataset.id;
+        if (state.checkedPrep.includes(id)) {
+          state.checkedPrep = state.checkedPrep.filter(x => x !== id);
+        } else {
+          state.checkedPrep = [...state.checkedPrep, id];
+        }
+        render();
+        return;
+      }
+      if (action === 'speak-oath') {
+        speakText(OATH_TEXT);
+        return;
+      }
+      if (action === 'open-iphone-modal') {
+        state.modal = 'iphone';
+        render();
+        return;
+      }
+      if (action === 'civics-mode') {
+        stopSpeech();
+        state.civicsMode = btn.dataset.mode;
+        if (state.civicsMode === 'test' && (!state.civicsTestQueue || state.civicsTestQueue.length === 0)) {
+          startCivicsTest();
+        }
+        render();
+        return;
+      }
+      if (action === 'civics-filter') {
+        state.civicsFilter = btn.dataset.filter;
+        state.civicsIndex = 0;
+        state.civicsRevealed = false;
+        render();
+        return;
+      }
+      if (action === 'civics-clear-search') {
+        state.civicsSearch = '';
+        state.civicsFilter = 'all';
+        state.civicsIndex = 0;
+        state.civicsRevealed = false;
+        render();
+        return;
+      }
+      if (action === 'civics-reveal') {
+        state.civicsRevealed = true;
+        render();
+        return;
+      }
+      if (action === 'speak-civics-study') {
+        const list = getFilteredCivics();
+        const item = list[state.civicsIndex];
+        if (item) speakText(item.q_en);
+        return;
+      }
+      if (action === 'speak-civics-answer') {
+        const list = getFilteredCivics();
+        const item = list[state.civicsIndex];
+        if (item) speakText(item.a_en.slice(0, 3).join('. '));
+        return;
+      }
+      if (action === 'civics-mastered') {
+        const num = Number(btn.dataset.num);
+        if (!state.masteredCivics.includes(num)) {
+          state.masteredCivics = [...state.masteredCivics, num];
+        }
+        const list = getFilteredCivics();
+        state.civicsRevealed = false;
+        if (list.length > 0) state.civicsIndex = (state.civicsIndex + 1) % list.length;
+        showToast('Marked as Got It!');
+        render();
+        return;
+      }
+      if (action === 'civics-learning') {
+        const num = Number(btn.dataset.num);
+        state.masteredCivics = state.masteredCivics.filter(x => x !== num);
+        const list = getFilteredCivics();
+        state.civicsRevealed = false;
+        if (list.length > 0) state.civicsIndex = (state.civicsIndex + 1) % list.length;
+        showToast('Saved for review');
+        render();
+        return;
+      }
+      if (action === 'civics-next') {
+        stopSpeech();
+        const list = getFilteredCivics();
+        if (list.length > 0) {
+          state.civicsIndex = (state.civicsIndex + 1) % list.length;
+          state.civicsRevealed = false;
+          render();
+        }
+        return;
+      }
+      if (action === 'civics-prev') {
+        stopSpeech();
+        const list = getFilteredCivics();
+        if (list.length > 0) {
+          state.civicsIndex = (state.civicsIndex - 1 + list.length) % list.length;
+          state.civicsRevealed = false;
+          render();
+        }
+        return;
+      }
+      if (action === 'speak-civics-test') {
+        const qNum = state.civicsTestQueue[state.civicsTestPos];
+        const q = CIVICS_100.find(item => item.n === qNum);
+        if (q) speakText(q.q_en);
+        return;
+      }
+      if (action === 'civics-test-reveal') {
+        state.civicsTestRevealed = true;
+        render();
+        return;
+      }
+      if (action === 'civics-test-mark') {
+        stopSpeech();
+        const gotRight = btn.dataset.correct === '1';
+        if (gotRight) state.civicsTestScore += 1;
+        state.civicsTestPos += 1;
+        state.civicsTestRevealed = false;
+        render();
+        return;
+      }
+      if (action === 'civics-test-restart') {
+        stopSpeech();
+        startCivicsTest();
+        render();
+        return;
+      }
+      if (action === 'open-reset-modal') {
+        state.modal = 'reset';
+        render();
+        return;
+      }
+    });
+
+    document.getElementById('main-content').addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'civics-search-input') {
+        const pos = e.target.selectionStart;
+        state.civicsSearch = e.target.value;
+        state.civicsIndex = 0;
+        state.civicsRevealed = false;
+        render();
+        const refreshed = document.getElementById('civics-search-input');
+        if (refreshed) {
+          refreshed.focus();
+          if (typeof pos === 'number') refreshed.setSelectionRange(pos, pos);
+        }
+      }
+    });
+
+    document.getElementById('modal-root').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-root') {
+        state.modal = null;
+        render();
+        return;
+      }
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === 'close-modal') {
+        state.modal = null;
+        render();
+      } else if (action === 'confirm-reset') {
+        stopSpeech();
+        state = defaultState();
+        showToast('Progress reset');
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

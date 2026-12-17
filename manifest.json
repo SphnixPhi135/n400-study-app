@@ -1,0 +1,9 @@
+{
+  "name": "N-400 Study Companion",
+  "short_name": "N-400 Study",
+  "description": "Bilingual (EN/ES) U.S. Naturalization Form N-400 & 100 USCIS Civics Study App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#1B365D"
+}

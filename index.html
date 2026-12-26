@@ -83,6 +83,11 @@
             class="h-9 px-2.5 rounded-lg bg-emerald-500/90 hover:bg-emerald-500 text-white active:scale-95 transition text-xs font-bold flex items-center gap-1 border border-white/20">
             <span id="spanish-label">ES: ON</span>
           </button>
+          <button id="btn-voice-picker" type="button" title="Choose officer voice &amp; accent"
+            class="h-9 px-2 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-semibold flex items-center gap-1 border border-white/15">
+            <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+            <span id="voice-label">Mix</span>
+          </button>
           <button id="btn-speech-speed" type="button" title="Toggle voice speed"
             class="h-9 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-semibold flex items-center gap-1 border border-white/15">
             <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
@@ -840,7 +845,14 @@
     // =========================================================================
     // STATE MANAGEMENT & SAFE STORAGE
     // =========================================================================
-    const STORAGE_KEY = 'n400_study_companion_v3';
+    const STORAGE_KEY = 'n400_study_companion_v4';
+    const HUMAN_VOICES = [
+      { id: 'us_f', name: 'Ava', short: 'US-F', accent: 'US English (Female)', accentEs: 'Inglés EE. UU. (Mujer)' },
+      { id: 'us_m', name: 'Andrew', short: 'US-M', accent: 'US English (Male)', accentEs: 'Inglés EE. UU. (Hombre)' },
+      { id: 'uk', name: 'Sonia', short: 'UK', accent: 'British English', accentEs: 'Inglés Británico' },
+      { id: 'in', name: 'Prabhat', short: 'IN', accent: 'Indian English', accentEs: 'Inglés Indio' }
+    ];
+    let currentAudio = null;
 
     function defaultState() {
       return {
@@ -848,6 +860,7 @@
         showSpanish: true,
         largeText: false,
         slowSpeech: false,
+        voiceId: 'random',
         reviewedSections: [],
         expandedSection: 'sec-eligibility',
         vocabFilter: 'all',
@@ -936,8 +949,48 @@
     }
 
     function stopSpeech() {
+      if (currentAudio) {
+        try {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        } catch (e) {}
+        currentAudio = null;
+      }
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function pickVoiceObj(overrideId) {
+      const target = overrideId || state.voiceId || 'random';
+      if (target === 'random') {
+        return HUMAN_VOICES[Math.floor(Math.random() * HUMAN_VOICES.length)];
+      }
+      return HUMAN_VOICES.find(v => v.id === target) || HUMAN_VOICES[0];
+    }
+
+    function playClip(clipId, fallbackText, overrideVoiceId) {
+      stopSpeech();
+      const v = pickVoiceObj(overrideVoiceId);
+      const url = `audio/${v.id}/${clipId}.mp3`;
+      try {
+        const audio = new Audio(url);
+        audio.playbackRate = state.slowSpeech ? 0.78 : 1.0;
+        currentAudio = audio;
+        audio.onerror = () => {
+          if (currentAudio === audio) currentAudio = null;
+          if (fallbackText) speakText(fallbackText);
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (currentAudio === audio) currentAudio = null;
+            if (fallbackText) speakText(fallbackText);
+          });
+        }
+        showToast(`${v.name} (${v.short})${state.slowSpeech ? ' • 0.75x' : ''}`);
+      } catch (e) {
+        if (fallbackText) speakText(fallbackText);
       }
     }
 
@@ -1931,6 +1984,49 @@
             </button>
           </div>
         `;
+      } else if (state.modal === 'voice') {
+        const cur = state.voiceId || 'random';
+        const rows = [
+          { id: 'random', name: 'Random Officer (Mix)', accent: 'Different human accent each question', accentEs: 'Un acento distinto en cada pregunta', preview: false },
+          ...HUMAN_VOICES.map(v => ({ ...v, preview: true }))
+        ].map(v => {
+          const active = cur === v.id;
+          return `
+            <div class="flex items-center gap-2 p-3 rounded-2xl border ${active ? 'bg-blue-50 border-[#1B365D]' : 'bg-slate-50 border-slate-200'}">
+              <button type="button" data-action="select-voice" data-voice="${v.id}" class="flex-1 text-left">
+                <div class="text-sm font-bold ${active ? 'text-[#1B365D]' : 'text-slate-900'}">${escapeHtml(v.name)}</div>
+                <div class="text-xs text-slate-600">${escapeHtml(v.accent)}</div>
+                ${state.showSpanish && v.accentEs ? `<div class="text-[11px] text-slate-500">${escapeHtml(v.accentEs)}</div>` : ''}
+              </button>
+              ${v.preview ? `
+                <button type="button" data-action="preview-voice" data-voice="${v.id}"
+                  class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-[#1B365D] text-xs font-bold flex items-center gap-1 shrink-0 active:scale-95">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Test
+                </button>
+              ` : (active ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-[#1B365D] shrink-0"></i>' : '')}
+            </div>
+          `;
+        }).join('');
+
+        root.innerHTML = `
+          <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="mic" class="w-5 h-5 text-[#1B365D]"></i>
+                ${state.showSpanish ? 'Officer Voice • Voz y Acento' : 'Officer Voice &amp; Accent'}
+              </h3>
+              <button type="button" data-action="close-modal" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs text-slate-600">${state.showSpanish ? 'Elige una voz humana o deja "Random Officer" para practicar con varios acentos reales.' : 'Pick a lifelike voice or keep Random Officer to practice hearing different real accents.'}</p>
+            <div class="space-y-2">${rows}</div>
+            <button type="button" data-action="close-modal"
+              class="w-full py-3 rounded-xl bg-[#1B365D] text-white font-bold text-sm">
+              Done
+            </button>
+          </div>
+        `;
       } else if (state.modal === 'reset') {
         root.innerHTML = `
           <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
@@ -1955,6 +2051,11 @@
       const esLabel = document.getElementById('spanish-label');
       const subtitle = document.getElementById('header-subtitle');
       if (speedLabel) speedLabel.textContent = state.slowSpeech ? '0.75x' : '1.0x';
+      const voiceLabel = document.getElementById('voice-label');
+      if (voiceLabel) {
+        const vObj = HUMAN_VOICES.find(v => v.id === state.voiceId);
+        voiceLabel.textContent = vObj ? vObj.short : 'Mix';
+      }
       if (sizeLabel) sizeLabel.textContent = state.largeText ? 'A-' : 'A+';
       if (esLabel) esLabel.textContent = state.showSpanish ? 'ES: ON' : 'ES';
       if (esBtn) {
@@ -2007,6 +2108,11 @@
     document.getElementById('btn-text-size').addEventListener('click', () => {
       state.largeText = !state.largeText;
       showToast(state.largeText ? 'Larger text enabled' : 'Standard text size');
+      render();
+    });
+
+    document.getElementById('btn-voice-picker').addEventListener('click', () => {
+      state.modal = 'voice';
       render();
     });
 
@@ -2078,7 +2184,7 @@
         e.stopPropagation();
         const deck = getFilteredVocab();
         const card = deck[state.vocabIndex];
-        if (card) speakText(card.term);
+        if (card) playClip(card.id, card.term);
         return;
       }
       if (action === 'speak-vocab-full') {
@@ -2145,7 +2251,7 @@
       }
       if (action === 'speak-qa') {
         const q = INTERVIEW_QA[state.qaIndex];
-        if (q) speakText(q.question);
+        if (q) playClip(q.id, q.question);
         return;
       }
       if (action === 'toggle-qa-tip') {
@@ -2180,7 +2286,7 @@
       }
       if (action === 'speak-drill') {
         const d = DRILL_QUESTIONS[state.drillIndex];
-        if (d) speakText(d.prompt);
+        if (d) playClip(d.id, d.prompt);
         return;
       }
       if (action === 'drill-choose') {
@@ -2259,7 +2365,7 @@
       if (action === 'speak-civics-study') {
         const list = getFilteredCivics();
         const item = list[state.civicsIndex];
-        if (item) speakText(item.q_en);
+        if (item) playClip(`c_${item.n}`, item.q_en);
         return;
       }
       if (action === 'speak-civics-answer') {
@@ -2313,7 +2419,7 @@
       if (action === 'speak-civics-test') {
         const qNum = state.civicsTestQueue[state.civicsTestPos];
         const q = CIVICS_128.find(item => item.n === qNum);
-        if (q) speakText(q.q_en);
+        if (q) playClip(`c_${q.n}`, q.q_en);
         return;
       }
       if (action === 'civics-test-type') {
@@ -2394,7 +2500,14 @@
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
       const action = btn.dataset.action;
-      if (action === 'close-modal') {
+      if (action === 'select-voice') {
+        state.voiceId = btn.dataset.voice;
+        const vObj = HUMAN_VOICES.find(v => v.id === state.voiceId);
+        showToast(vObj ? `Voice: ${vObj.name} (${vObj.short})` : 'Voice: Random Officer (Mix)');
+        render();
+      } else if (action === 'preview-voice') {
+        playClip('preview', 'Hello! Welcome to your U.S. naturalization interview.', btn.dataset.voice);
+      } else if (action === 'close-modal') {
         state.modal = null;
         render();
       } else if (action === 'confirm-reset') {
